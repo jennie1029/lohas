@@ -1877,7 +1877,62 @@
 
     const TEAM_STORAGE_KEY = 'lohas_ezhan_team_members_v1';
 
+    function getTeamMembersData() {
+      try {
+        const saved = localStorage.getItem(TEAM_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length === defaultTeamMembers.length) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return defaultTeamMembers.map(item => ({ ...item }));
+    }
 
+    function renderTeamMembers() {
+      const members = getTeamMembersData();
+      const tbody = document.getElementById('team-members-tbody');
+      if (!tbody) return;
+
+      tbody.innerHTML = members.map((member, index) => `
+        <tr class="hover:bg-brand-yolkLight/45 transition">
+          <td class="py-3.5 px-4 text-center font-bold text-brand-brick">${member.idx}</td>
+          <td class="py-3.5 px-4 font-mono font-extrabold text-sm sm:text-base text-brand-cocoa tracking-wide">
+            ${member.studentId}
+          </td>
+          <td class="py-3 px-4">
+            <input
+              type="text"
+              value="${member.name.replace(/"/g, '&quot;')}"
+              placeholder="請輸入中文姓名..."
+              aria-label="學號 ${member.studentId} 中文名稱"
+              oninput="updateTeamMember(${index}, 'name', this.value)"
+              class="w-full px-3 py-1.5 text-xs sm:text-sm font-semibold text-brand-cocoa bg-brand-cream/80 border border-dashed border-brand-caramel/50 rounded-lg focus:outline-none focus:border-solid focus:border-brand-brick focus:bg-brand-card placeholder:text-brand-muted/50 placeholder:font-normal transition"
+            />
+          </td>
+          <td class="py-3 px-4">
+            <input
+              type="text"
+              value="${member.role.replace(/"/g, '&quot;')}"
+              placeholder="選填負責項目..."
+              aria-label="學號 ${member.studentId} 調查分工"
+              oninput="updateTeamMember(${index}, 'role', this.value)"
+              class="w-full px-3 py-1.5 text-xs sm:text-sm text-brand-cocoa bg-brand-cream/60 border border-brand-caramel/25 rounded-lg focus:outline-none focus:border-brand-brick focus:bg-brand-card placeholder:text-brand-muted/45 transition"
+            />
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateTeamMember(index, field, value) {
+      const members = getTeamMembersData();
+      if (!members[index]) return;
+      members[index][field] = value;
+      try {
+        localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(members));
+      } catch (e) {}
+    }
   </script>
 </body>
 </html>
