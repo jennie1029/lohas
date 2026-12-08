@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>樂活e棧（栗園）實體門市選址與商圈調查報告 | 2026 Q3</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cream: '#FAF3E3',      // 主色：復古奶油白
+              card: '#FFFDF8',       // 卡片溫潤米白
+              caramel: '#B87A4B',    // 輔助色：烘焙焦糖棕
+              caramelDark: '#965F36',
+              caramelLight: '#F4E5D0',
+              yolk: '#E5A95C',       // 輔助色：蛋黃暖橘
+              yolkLight: '#FBF0D9',
+              brick: '#A84A3E',      // 點綴色：暗磚紅
+              brickLight: '#F7E4E1',
+              cocoa: '#3E2D23',      // 文字深色：深可可色
+              muted: '#6E584B',      // 次要暖棕灰
+            }
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF3E3;
+      color: #3E2D23;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    }
+    /* 自訂復古暖色捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F2E7D3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9A688;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B87A4B;
+    }
+    .glass-nav {
+      background: rgba(250, 243, 227, 0.93);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .card-shadow {
+      box-shadow: 0 4px 20px -2px rgba(62, 45, 35, 0.07), 0 1px 4px -1px rgba(184, 122, 75, 0.08);
+    }
+    .flow-dash-customer {
+      stroke-dasharray: 8 6;
+      animation: dashFlow 1.4s linear infinite;
+    }
+    .flow-dash-staff {
+      stroke-dasharray: 6 5;
+      animation: dashFlowReverse 1.6s linear infinite;
+    }
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -28;
+      }
+    }
+    @keyframes dashFlowReverse {
+      to {
+        stroke-dashoffset: 22;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-brick selection:text-brand-cream">
+
+  <!-- 頂部固定導覽列 -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-brand-caramel/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- 品牌識別 -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-brick flex items-center justify-center text-brand-cream shadow-sm shrink-0 border border-brand-yolk/40">
+            <!-- 葉片 SVG -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5-3-7-7.5-7-12 0-2.5 2-4.5 4.5-4.5 1.5 0 2.5.8 2.5.8s1-.8 2.5-.8C17 4.5 19 6.5 19 9c0 4.5-2.5 9-7 12z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V10m0 4l3-3m-3 5l-3-3" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-base sm:text-lg text-brand-cocoa tracking-tight">樂活e棧（栗園）</span>
+              <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-brand-yolkLight text-brand-brick border border-brand-yolk/70">2026 Q3 調查報告</span>
+            </div>
+            <p class="text-xs text-brand-muted hidden sm:block">實體門市選址評估 × GooSpots 商圈大數據整合儀表板</p>
+          </div>
+        </div>
+
+        <!-- 檢視模式切換 (全報告總覽 / 分章節專注) -->
+        <div class="flex items-center gap-2 bg-brand-card p-1 rounded-xl border border-brand-caramel/25 shadow-xs">
+          <button id="btn-mode-all" onclick="setViewMode('all')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-brand-caramel text-brand-cream transition cursor-pointer">
+            全報告總覽
+          </button>
+          <button id="btn-mode-focus" onclick="setViewMode('focus')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg text-brand-muted hover:text-brand-cocoa transition cursor-pointer">
+            分章節專注
+          </button>
+        </div>
+      </div>
+
+      <!-- 七大模組快速導覽頁籤 -->
+      <nav aria-label="調查章節導覽" class="flex items-center gap-1.5 overflow-x-auto pb-2.5 pt-1 no-scrollbar">
+        <button data-nav="mod-1" onclick="navigateToModule('mod-1')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-brand-caramelLight text-brand-cocoa border border-brand-caramel/35 transition cursor-pointer">
+          01 品牌商品與電商基礎
+        </button>
+        <button data-nav="mod-2" onclick="navigateToModule('mod-2')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-brand-muted hover:bg-brand-card hover:text-brand-cocoa transition cursor-pointer">
+          02 選址評估與競品態勢
+        </button>
+        <button data-nav="mod-3" onclick="navigateToModule('mod-3')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-brand-muted hover:bg-brand-card hover:text-brand-cocoa transition cursor-pointer">
+          03 商圈消費力與市場規模
+        </button>
+        <button data-nav="mod-4" onclick="navigateToModule('mod-4')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-brand-muted hover:bg-brand-card hover:text-brand-cocoa transition cursor-pointer">
+          04 人口結構與來客時段
+        </button>
+        <button data-nav="mod-5" onclick="navigateToModule('mod-5')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-brand-muted hover:bg-brand-card hover:text-brand-cocoa transition cursor-pointer">
+          05 租金趨勢與交通機能
+        </button>
+        <button data-nav="mod-6" onclick="navigateToModule('mod-6')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-brand-muted hover:bg-brand-card hover:text-brand-cocoa transition cursor-pointer">
+          06 門市動線規劃與策略
+        </button>
+        <button data-nav="mod-7" onclick="navigateToModule('mod-7')" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-brand-muted hover:bg-brand-card hover:text-brand-cocoa transition cursor-pointer">
+          07 研究團隊
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero 重點摘要橫幅（昭和洋食館復古暖棕漸層） -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-[#4D3427] via-[#7A4B31] to-[#9A5B36] text-brand-cream border-b-4 border-brand-brick">
+    <!-- 裝飾暖橘與磚紅光暈 -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-yolk/25 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-brand-brick/25 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-brand-cream/15 backdrop-blur-xs text-xs sm:text-sm font-medium text-brand-cream border border-brand-yolk/35">
+            <span>健康・素食・樂活</span>
+            <span>•</span>
+            <span>數據來源：PChome 24h 商店實績 &amp; GooSpots 好金點系統 (2026 Q3)</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[#FFFDF8]">
+            樂活e棧（栗園）實體門市選址與商圈調查報告
+          </h1>
+          <p class="text-[#F5E8D3] text-sm sm:text-base leading-relaxed max-w-2xl">
+            本報告整合品牌線上 578 項素食與低卡商品結構，針對預定據點進行半徑 300 公尺商圈深度盤點，涵蓋競品營收拆解、57 間同業生態、29 萬消費人流結構與店內雙動線規劃。
+          </p>
+
+          <!-- 選址資訊膠囊 -->
+          <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-[#2D1E16]/45 border border-brand-yolk/30 rounded-2xl p-3.5 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-brand-yolk text-brand-cocoa flex items-center justify-center shrink-0 mt-0.5 font-bold shadow-xs">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs text-brand-yolk font-medium">預定評估選址（現況：路易莎咖啡）</div>
+                <div class="text-sm sm:text-base font-bold text-[#FFFDF8] mt-0.5">235 新北市中和區中和路400巷19號</div>
+                <div class="text-xs text-[#E8D5BC] mt-0.5">距捷運永安市場站出入口僅 58 公尺（半徑 300m 分析圈）</div>
+              </div>
+            </div>
+
+            <div class="bg-[#2D1E16]/45 border border-brand-yolk/30 rounded-2xl p-3.5 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-brand-brick text-brand-cream border border-brand-yolk/40 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs text-brand-yolk font-medium">分析條件與基準季度</div>
+                <div class="text-sm sm:text-base font-bold text-[#FFFDF8] mt-0.5">2026 Q3 ｜商業活絡度 877</div>
+                <div class="text-xs text-[#E8D5BC] mt-0.5">涵蓋餐飲、食品零售、綜合零售(實體)、生活服務</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側 4 大核心指標卡 -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
+          <div class="bg-[#2D1E16]/40 backdrop-blur-md border border-brand-yolk/30 rounded-2xl p-4 sm:p-5">
+            <div class="text-xs text-[#F2DEC3] font-medium">跨產業總消費人口</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-[#FFFDF8] mt-1">55 <span class="text-sm font-semibold text-brand-yolk">萬人/月</span></div>
+            <div class="mt-2 text-xs text-brand-yolk font-medium">跨產業規模 19,781 萬元/月</div>
+          </div>
+          <div class="bg-[#2D1E16]/40 backdrop-blur-md border border-brand-yolk/30 rounded-2xl p-4 sm:p-5">
+            <div class="text-xs text-[#F2DEC3] font-medium">同產業推估營業額</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-brand-yolk mt-1">8,574 <span class="text-sm font-semibold text-[#F5E8D3]">萬元/月</span></div>
+            <div class="mt-2 text-xs text-[#F5E8D3]">57 間同業｜單店均 152 萬/月</div>
+          </div>
+          <div class="bg-[#2D1E16]/40 backdrop-blur-md border border-brand-yolk/30 rounded-2xl p-4 sm:p-5">
+            <div class="text-xs text-[#F2DEC3] font-medium">周邊有機競品客單價</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-[#FFFDF8] mt-1">$362~427</div>
+            <div class="mt-2 text-xs text-[#F5E8D3]">高於全區平均客單價 $213</div>
+          </div>
+          <div class="bg-[#2D1E16]/40 backdrop-blur-md border border-brand-yolk/30 rounded-2xl p-4 sm:p-5">
+            <div class="text-xs text-[#F2DEC3] font-medium">區域承租租金行情</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-[#FFFDF8] mt-1">1,303 <span class="text-sm font-semibold text-brand-yolk">元/坪</span></div>
+            <div class="mt-2 text-xs text-[#F5E8D3]">中位數 1,303｜均價 1,860 元/坪</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主要內容容器 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+    <!-- ===================================================================== -->
+    <!-- 模組一：品牌商品結構與電商基礎（樂活e棧 PChome 線上數據） -->
+    <!-- ===================================================================== -->
+    <section id="mod-1" class="report-module scroll-mt-32 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-brand-caramel/25 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-cream bg-brand-brick px-2.5 py-1 rounded-md">MODULE 01</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-brand-cocoa mt-2">品牌商品結構與電商基礎（PChome 24h 線上實績）</h2>
+          <p class="text-sm text-brand-muted mt-1">盤點樂活e棧現有 578 項線上商品組合與五大核心產品線價格帶，作為實體門市選品依據。</p>
+        </div>
+        <div class="bg-brand-card px-4 py-2 rounded-xl border border-brand-caramel/25 card-shadow text-right">
+          <div class="text-xs text-brand-muted">PChome 24h 總上架商品數</div>
+          <div class="text-2xl font-extrabold text-brand-brick">578 <span class="text-xs font-semibold text-brand-muted">項 (熟食小吃佔 57.6%)</span></div>
+        </div>
+      </div>
+
+      <!-- 上半部：578 項商品結構長條圖 + 結構洞察 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-base sm:text-lg text-brand-cocoa">PChome 24h 全分類商品數量分布（總計 578 項）</h3>
+            <span class="text-xs text-brand-muted">單位：件數</span>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="chartPchomeCategories"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-brand-cocoa mb-3">線上產品線結構與實體化轉譯</h3>
+            <div class="space-y-3 text-sm">
+              <div class="p-3.5 rounded-xl bg-brand-cream border border-brand-caramel/20">
+                <div class="font-bold text-brand-brick flex items-center justify-between">
+                  <span>1. 雙核心主力：熟食小吃 (333) ＋ 蛋糕甜點 (144)</span>
+                  <span class="text-xs bg-brand-brick text-brand-cream px-2 py-0.5 rounded-full">合計 82.5%</span>
+                </div>
+                <p class="text-brand-muted text-xs mt-1.5 leading-relaxed">
+                  品牌具備極強的冷凍/冷藏即食料理與素食烘焙研發力，實體店無需複雜明火廚房，透過「低溫冷鏈櫃＋復熱展示」即可完整承接熱銷品項。
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-brand-cream border border-brand-caramel/20">
+                <div class="font-bold text-brand-caramelDark flex items-center justify-between">
+                  <span>2. 多入組電商規格 vs 實體單入/小包裝拆售</span>
+                  <span class="text-xs bg-brand-yolkLight text-brand-cocoa border border-brand-yolk px-2 py-0.5 rounded-full font-bold">客單價轉化</span>
+                </div>
+                <p class="text-brand-muted text-xs mt-1.5 leading-relaxed">
+                  電商平台為攤提低溫運費多採「2盒組 / 6入袋 / 4包組」（售價落於 $692~$2,338）；導入永安市場實體店後，可拆分為單盒/單份（約 $150~$450），精準契合商圈客單價。
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-brand-cream border border-brand-caramel/20">
+                <div class="font-bold text-brand-cocoa">3. 全素 / 蛋奶素清晰標示</div>
+                <p class="text-brand-muted text-xs mt-1.5 leading-relaxed">
+                  商品涵蓋全素、蛋素、奶素與健康低卡蒟蒻系列，兼具「宗教素食剛需」與「都市飲控輕食」雙重市場。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下半部：五大主力販售類別互動篩選與商品價格帶卡片 -->
+      <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-brand-cocoa">五大主力販售類別與代表商品價格帶</h3>
+            <p class="text-xs text-brand-muted mt-0.5">點擊下方類別頁籤篩選對應代表商品與目標客群定位</p>
+          </div>
+          <div id="product-category-tabs" class="flex flex-wrap gap-1.5">
+            <button onclick="filterProducts('all')" data-cat="all" class="prod-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-caramel text-brand-cream cursor-pointer">全部五大類 (22項代表)</button>
+            <button onclick="filterProducts('newyear')" data-cat="newyear" class="prod-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-cream text-brand-muted hover:text-brand-cocoa cursor-pointer">一、圍爐年菜・暖心大菜 (6)</button>
+            <button onclick="filterProducts('konjac')" data-cat="konjac" class="prod-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-cream text-brand-muted hover:text-brand-cocoa cursor-pointer">二、低卡輕食・蒟蒻麵 (6)</button>
+            <button onclick="filterProducts('staple')" data-cat="staple" class="prod-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-cream text-brand-muted hover:text-brand-cocoa cursor-pointer">三、人氣主食・飽足點心 (4)</button>
+            <button onclick="filterProducts('cake')" data-cat="cake" class="prod-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-cream text-brand-muted hover:text-brand-cocoa cursor-pointer">四、節慶蛋糕・烘焙午茶 (5)</button>
+            <button onclick="filterProducts('gift')" data-cat="gift" class="prod-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-cream text-brand-muted hover:text-brand-cocoa cursor-pointer">五、節慶禮盒・養生甜食 (8)</button>
+          </div>
+        </div>
+
+        <!-- 五大類別定位摘要條（復古昭和暖色調） -->
+        <div id="category-positioning-banner" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="p-3 rounded-xl bg-brand-brickLight border border-brand-brick/25">
+            <div class="text-xs font-bold text-brand-brick">一、圍爐年菜・暖心大菜</div>
+            <div class="text-[11px] text-brand-cocoa/80 mt-1">主攻：家庭聚餐、節慶加菜、免備料快速上桌</div>
+          </div>
+          <div class="p-3 rounded-xl bg-brand-caramelLight border border-brand-caramel/30">
+            <div class="text-xs font-bold text-brand-caramelDark">二、低卡輕食・蒟蒻麵專區</div>
+            <div class="text-[11px] text-brand-cocoa/80 mt-1">主攻：飲控族群、上班族午餐、低熱量宵夜</div>
+          </div>
+          <div class="p-3 rounded-xl bg-brand-yolkLight border border-brand-yolk/40">
+            <div class="text-xs font-bold text-brand-cocoa">三、人氣主食・飽足點心</div>
+            <div class="text-[11px] text-brand-cocoa/80 mt-1">主攻：日常三餐、冰箱常備囤貨</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#F9EBE3] border border-brand-caramel/25">
+            <div class="text-xs font-bold text-brand-brick">四、節慶蛋糕・烘焙午茶</div>
+            <div class="text-[11px] text-brand-cocoa/80 mt-1">主攻：生日慶生、母親節／父親節、下午茶甜點</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#F5EAD7] border border-brand-yolk/35">
+            <div class="text-xs font-bold text-brand-caramelDark">五、節慶禮盒・養生冰品甜食</div>
+            <div class="text-[11px] text-brand-cocoa/80 mt-1">主攻：伴手禮贈禮、端午/中秋節令、養生冰粽</div>
+          </div>
+        </div>
+
+        <!-- 商品卡片網格 -->
+        <div id="product-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模組二：選址評估與競品態勢（永安市場站 300m 商圈） -->
+    <!-- ===================================================================== -->
+    <section id="mod-2" class="report-module scroll-mt-32 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-brand-caramel/25 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-cream bg-brand-brick px-2.5 py-1 rounded-md">MODULE 02</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-brand-cocoa mt-2">選址評估架構與有機／同業競品態勢</h2>
+          <p class="text-sm text-brand-muted mt-1">針對「新北市中和區中和路400巷19號」進行八大選址維度檢核，並對比周邊四大健康有機競品。</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1.5 rounded-xl bg-brand-yolkLight text-brand-cocoa text-xs font-bold border border-brand-yolk">
+            商圈定位：轉運型 ＋ 社區型 ＋ 遊憩文化型
+          </span>
+        </div>
+      </div>
+
+      <!-- 選址現況卡片 + 八大評估維度表 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 左側：決策選址情報卡 -->
+        <div class="lg:col-span-4 bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-brand-cream bg-brand-brick px-2.5 py-1 rounded-full">決策目標店址</span>
+            <span class="text-xs text-brand-muted">半徑 300m 核心圈</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-brand-cocoa">新北市中和區中安里<br/>中和路400巷19號</h3>
+            <p class="text-xs text-brand-muted mt-1">鄰近街景現況：路易莎咖啡 LOUISA COFFEE（永安市場捷運站旁黃金巷弄口）</p>
+          </div>
+
+          <div class="space-y-2.5 pt-2 border-t border-brand-caramel/20 text-xs">
+            <div class="flex items-center justify-between py-1">
+              <span class="text-brand-muted">捷運最近出口</span>
+              <span class="font-bold text-brand-cocoa">北捷永安市場站出入口（58m）</span>
+            </div>
+            <div class="flex items-center justify-between py-1">
+              <span class="text-brand-muted">公車轉運密度</span>
+              <span class="font-bold text-brand-cocoa">300m 內共 40 個公車站牌</span>
+            </div>
+            <div class="flex items-center justify-between py-1">
+              <span class="text-brand-muted">文化遊憩集客點</span>
+              <span class="font-bold text-brand-cocoa">國立臺灣圖書館(151m) / 四號公園</span>
+            </div>
+            <div class="flex items-center justify-between py-1">
+              <span class="text-brand-muted">鄰近有機聚落</span>
+              <span class="font-bold text-brand-brick">聖德科斯、里仁、棉花田已進駐</span>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-brand-yolkLight/85 border border-brand-yolk/60 text-xs text-brand-cocoa leading-relaxed">
+            <strong class="text-brand-brick block mb-1">💡 選址核心優勢判讀：</strong>
+            巷口即捷運出口與公車站群，具備「高通勤可見性」與「四號公園家庭休閒人流」；且周邊已有聖德科斯、里仁培養出成熟的有機健康客群，樂活e棧可憑藉<strong>「素食熟食年菜＋低卡蒟蒻輕食＋烘焙甜點」</strong>形成差異化互補。
+          </div>
+        </div>
+
+        <!-- 右側：八大選址評估要素檢核表 -->
+        <div class="lg:col-span-8 bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow overflow-x-auto">
+          <h3 class="font-bold text-base sm:text-lg text-brand-cocoa mb-3">開店選址八大評估要素檢核表</h3>
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b-2 border-brand-caramel/35 text-brand-cocoa bg-brand-caramelLight/75">
+                <th class="py-2.5 px-3 font-bold rounded-tl-lg w-28">評估要素</th>
+                <th class="py-2.5 px-3 font-bold">永安市場站商圈實地調查發現</th>
+                <th class="py-2.5 px-3 font-bold rounded-tr-lg">對樂活e棧開店決策之意義</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-brand-caramel/15">
+              <tr class="hover:bg-brand-cream/75">
+                <td class="py-2.5 px-3 font-bold text-brand-cocoa">1. 客群結構</td>
+                <td class="py-2.5 px-3 text-brand-muted">在地 50 歲以上熟齡居民佔 52%，而流動消費主力為 20-49 歲青壯年（68%）且女性佔 58%。</td>
+                <td class="py-2.5 px-3 text-brand-cocoa">採「雙軌商品策略」：熟齡主攻養生年菜/禮盒，通勤女性主攻低卡蒟蒻與午茶蛋糕。</td>
+              </tr>
+              <tr class="hover:bg-brand-cream/75">
+                <td class="py-2.5 px-3 font-bold text-brand-cocoa">2. 消費能力</td>
+                <td class="py-2.5 px-3 text-brand-muted">區域人均所得 105 萬/年；有機競品客單價高達 $362~$427（全區均價 $213）。</td>
+                <td class="py-2.5 px-3 text-brand-cocoa">顧客對健康養生與高品質素食具備高付費意願，支撐中高單價禮盒與冷藏料理包。</td>
+              </tr>
+              <tr class="hover:bg-brand-cream/75">
+                <td class="py-2.5 px-3 font-bold text-brand-cocoa">3. 有效人流</td>
+                <td class="py-2.5 px-3 text-brand-muted">雙尖峰明顯：晚間 17-22 時佔 47.0%（下班採買），午間 11-14 時佔 29.1%。</td>
+                <td class="py-2.5 px-3 text-brand-cocoa">營業時間需完整覆蓋 10:30–21:30，並於下班尖峰強化即食晚餐與伴手禮陳列。</td>
+              </tr>
+              <tr class="hover:bg-brand-cream/75">
+                <td class="py-2.5 px-3 font-bold text-brand-cocoa">4. 競爭缺口</td>
+                <td class="py-2.5 px-3 text-brand-muted">聖德科斯、里仁偏重「生鮮蔬果/乾貨原料」；一般餐飲多為重口味葷食。</td>
+                <td class="py-2.5 px-3 text-brand-cocoa">切入「免備料素食功夫菜」與「低卡蒟蒻代餐」缺口，避免與生鮮有機超市正面硬碰。</td>
+              </tr>
+              <tr class="hover:bg-brand-cream/75">
+                <td class="py-2.5 px-3 font-bold text-brand-cocoa">5. 店家組合</td>
+                <td class="py-2.5 px-3 text-brand-muted">餐飲佔 55%、綜合零售 22%，緊鄰國立臺灣圖書館、四號公園、全聯及 6 間銀行。</td>
+                <td class="py-2.5 px-3 text-brand-cocoa">與周邊咖啡廳、銀行辦事人流、圖書館親子客形成順路採買動線，具備高度互補帶客效應。</td>
+              </tr>
+              <tr class="hover:bg-brand-cream/75">
+                <td class="py-2.5 px-3 font-bold text-brand-cocoa">6. 交通可見性</td>
+                <td class="py-2.5 px-3 text-brand-muted">捷運永安市場站出口 58m，40 處公車站牌環繞，路口轉進中和路 400 巷即達。</td>
+                <td class="py-2.5 px-3 text-brand-cocoa">需強化巷口轉角指標與通透櫥窗視覺（焦糖暖色品牌識別＋試吃互動），攔截出站人流。</td>
+              </tr>
+              <tr class="hover:bg-brand-cream/75">
+                <td class="py-2.5 px-3 font-bold text-brand-cocoa">7. 租金與風險</td>
+                <td class="py-2.5 px-3 text-brand-muted">區域中位數租金 1,303 元/坪、平均 1,860 元/坪（巷弄店面較主幹道 5,564 元具成本優勢）。</td>
+                <td class="py-2.5 px-3 text-brand-cocoa">巷弄一樓兼具主幹道人流外溢與較低租金壓力，大幅降低固定營運損益兩平門檻。</td>
+              </tr>
+              <tr class="hover:bg-brand-cream/75">
+                <td class="py-2.5 px-3 font-bold text-brand-cocoa">8. 店面條件</td>
+                <td class="py-2.5 px-3 text-brand-muted">需配置多組低溫冷凍/冷藏展示櫃、常溫貨架、試吃諮詢區及獨立備貨收納空間。</td>
+                <td class="py-2.5 px-3 text-brand-cocoa">簽約前須確認三相電力負載（冷鏈設備用電）、排水與後方補貨進出動線。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 四大有機/養生直接競品深度對比卡片 -->
+      <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-brand-cocoa">周邊四大有機／健康養生競品營運數據對比</h3>
+            <p class="text-xs text-brand-muted mt-0.5">資料來源：GooSpots 單店推估數據與 Google 商家評價</p>
+          </div>
+          <span class="text-xs font-semibold text-brand-brick bg-brand-brickLight px-3 py-1 rounded-full border border-brand-brick/20">
+            競品平均客單價達 $355，顯示健康客群消費力強勁
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- 聖德科斯 -->
+          <div class="rounded-2xl p-4 bg-brand-cream border border-brand-caramel/20 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-brand-caramel text-brand-cream">有機生機超市</span>
+                <span class="text-xs font-bold text-brand-brick">★ 4.7</span>
+              </div>
+              <h4 class="font-extrabold text-base text-brand-cocoa mt-2">聖德科斯 永安門市</h4>
+              <p class="text-xs text-brand-muted mt-0.5">中和區中安里中和路400巷12弄1號</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-brand-caramel/20 text-xs">
+              <div>
+                <span class="text-brand-muted block">推估月營業額</span>
+                <span class="font-extrabold text-sm text-brand-brick">172.8 萬元</span>
+              </div>
+              <div>
+                <span class="text-brand-muted block">平均客單價</span>
+                <span class="font-extrabold text-sm text-brand-cocoa">362 元</span>
+              </div>
+              <div>
+                <span class="text-brand-muted block">消費人口/月</span>
+                <span class="font-semibold text-brand-cocoa">3.0 千人</span>
+              </div>
+              <div>
+                <span class="text-brand-muted block">消費人次/月</span>
+                <span class="font-semibold text-brand-cocoa">4.8 千次</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 里仁 -->
+          <div class="rounded-2xl p-4 bg-brand-cream border border-brand-caramel/20 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-brand-brick text-brand-cream">蔬食有機連鎖</span>
+                <span class="text-xs font-bold text-brand-brick">★ 4.5</span>
+              </div>
+              <h4 class="font-extrabold text-base text-brand-cocoa mt-2">里仁 永和永貞店</h4>
+              <p class="text-xs text-brand-muted mt-0.5">永和區永貞路229號</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-brand-caramel/20 text-xs">
+              <div>
+                <span class="text-brand-muted block">推估月營業額</span>
+                <span class="font-extrabold text-sm text-brand-brick">151.1 萬元</span>
+              </div>
+              <div>
+                <span class="text-brand-muted block">平均客單價</span>
+                <span class="font-extrabold text-sm text-brand-caramelDark">427 元 (最高)</span>
+              </div>
+              <div>
+                <span class="text-brand-muted block">消費人口/月</span>
+                <span class="font-semibold text-brand-cocoa">2.4 千人</span>
+              </div>
+              <div>
+                <span class="text-brand-muted block">消費人次/月</span>
+                <span class="font-semibold text-brand-cocoa">3.5 千次</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 棉花田 -->
+          <div class="rounded-2xl p-4 bg-brand-cream border border-brand-caramel/20 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-brand-caramelDark text-brand-cream">生機園地</span>
+                <span class="text-xs font-bold text-brand-brick">★ 4.2</span>
+              </div>
+              <h4 class="font-extrabold text-base text-brand-cocoa mt-2">棉花田生機園地</h4>
+              <p class="text-xs text-brand-muted mt-0.5">中和區中安里中和路422號1樓</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-brand-caramel/20 text-xs">
+              <div>
+                <span class="text-brand-muted block">推估月營業額</span>
+                <span class="font-extrabold text-sm text-brand-brick">123.1 萬元</span>
+              </div>
+              <div>
+                <span class="text-brand-muted block">平均客單價</span>
+                <span class="font-extrabold text-sm text-brand-cocoa">398 元</span>
+              </div>
+              <div>
+                <span class="text-brand-muted block">消費人口/月</span>
+                <span class="font-semibold text-brand-cocoa">1.7 千人</span>
+              </div>
+              <div>
+                <span class="text-brand-muted block">消費人次/月</span>
+                <span class="font-semibold text-brand-cocoa">3.1 千次</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 馬可先生 -->
+          <div class="rounded-2xl p-4 bg-brand-cream border border-brand-caramel/20 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-brand-yolk text-brand-cocoa">雜糧健康烘焙</span>
+                <span class="text-xs font-bold text-brand-muted">高人流標竿</span>
+              </div>
+              <h4 class="font-extrabold text-base text-brand-cocoa mt-2">馬可先生 中和店</h4>
+              <p class="text-xs text-brand-muted mt-0.5">中和區中安里中和路362號</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-brand-caramel/20 text-xs">
+              <div>
+                <span class="text-brand-muted block">推估月營業額</span>
+                <span class="font-extrabold text-sm text-brand-brick">271.3 萬元</span>
+              </div>
+              <div>
+                <span class="text-brand-muted block">平均客單價</span>
+                <span class="font-extrabold text-sm text-brand-cocoa">232 元</span>
+              </div>
+              <div>
+                <span class="text-brand-muted block">消費人口/月</span>
+                <span class="font-semibold text-brand-cocoa">8.1 千人</span>
+              </div>
+              <div>
+                <span class="text-brand-muted block">消費人次/月</span>
+                <span class="font-semibold text-brand-cocoa">11.7 千次</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 周邊 57 間同業店家完整資料庫（可搜尋、篩選、排序） -->
+      <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-brand-cocoa">半徑 300m 周邊 57 間同業店家完整資料庫</h3>
+            <p class="text-xs text-brand-muted mt-0.5">支援店名關鍵字搜尋、業態篩選與數值排序（GooSpots 2026 Q3 統計）</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- 搜尋框 -->
+            <div class="relative">
+              <input type="text" id="competitor-search" oninput="renderCompetitorsTable()" placeholder="搜尋店名 (如: 7-ELEVEN、義美、健康)..." class="pl-8 pr-3 py-1.5 text-xs sm:text-sm bg-brand-cream border border-brand-caramel/30 rounded-xl focus:outline-none focus:border-brand-brick w-56 sm:w-64 text-brand-cocoa placeholder:text-brand-muted/60" />
+              <svg class="w-4 h-4 text-brand-muted absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+
+            <!-- 業態快捷過濾 -->
+            <select id="competitor-tier" onchange="renderCompetitorsTable()" class="px-3 py-1.5 text-xs sm:text-sm bg-brand-cream border border-brand-caramel/30 rounded-xl focus:outline-none focus:border-brand-brick text-brand-cocoa">
+              <option value="all">全部價格帶 (57間)</option>
+              <option value="low">平價飲品/超商 ($150以下)</option>
+              <option value="mid">日常簡餐/健康餐 ($151-$400)</option>
+              <option value="high">聚餐火鍋/養生禮品 ($401以上)</option>
+            </select>
+
+            <!-- 排序選單 -->
+            <select id="competitor-sort" onchange="renderCompetitorsTable()" class="px-3 py-1.5 text-xs sm:text-sm bg-brand-cream border border-brand-caramel/30 rounded-xl focus:outline-none focus:border-brand-brick text-brand-cocoa">
+              <option value="id-asc">預設編號 (1 → 57)</option>
+              <option value="rev-desc">月均營業額 (高 → 低)</option>
+              <option value="price-desc">平均客單價 (高 → 低)</option>
+              <option value="price-asc">平均客單價 (低 → 高)</option>
+              <option value="visits-desc">月消費人次 (高 → 低)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto max-h-96 border border-brand-caramel/25 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="sticky top-0 bg-brand-caramel text-brand-cream z-10">
+              <tr>
+                <th class="py-2.5 px-3 font-semibold w-14">編號</th>
+                <th class="py-2.5 px-3 font-semibold">店名</th>
+                <th class="py-2.5 px-3 font-semibold text-right">推估消費人口/月</th>
+                <th class="py-2.5 px-3 font-semibold text-right">推估消費人次/月</th>
+                <th class="py-2.5 px-3 font-semibold text-right">推估單店月營業額</th>
+                <th class="py-2.5 px-3 font-semibold text-right">平均客單價</th>
+              </tr>
+            </thead>
+            <tbody id="competitors-tbody" class="divide-y divide-brand-caramel/15 bg-brand-card">
+              <!-- JS 動態渲染 -->
+            </tbody>
+          </table>
+        </div>
+        <div class="flex items-center justify-between text-xs text-brand-muted">
+          <span id="competitor-count-label">顯示 57 筆店家資料</span>
+          <span>註：慧上癮 Hui Love it（單店月營 724.7 萬）與老行家（客單價 $4,479）為區域極值標竿</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模組三：商圈消費力與市場規模（GooSpots 2026 Q3 數據） -->
+    <!-- ===================================================================== -->
+    <section id="mod-3" class="report-module scroll-mt-32 space-y-6">
+      <div class="border-b border-brand-caramel/25 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-cream bg-brand-brick px-2.5 py-1 rounded-md">MODULE 03</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-cocoa mt-2">商圈消費力表現與商業屬性（GooSpots 2026 Q3）</h2>
+        <p class="text-sm text-brand-muted mt-1">半徑 300 公尺內交易推估數據、通路業態組成與指標連鎖品牌進駐現況。</p>
+      </div>
+
+      <!-- KPI 數據儀表板卡片 -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+        <div class="bg-brand-card rounded-2xl p-4 border border-brand-caramel/20 card-shadow">
+          <div class="text-xs text-brand-muted font-medium">同產業推估消費人口/月</div>
+          <div class="text-2xl font-extrabold text-brand-brick mt-1">29 <span class="text-xs font-semibold">萬人</span></div>
+          <div class="text-[11px] text-brand-muted mt-1">跨產業總消費人口 55 萬人</div>
+        </div>
+        <div class="bg-brand-card rounded-2xl p-4 border border-brand-caramel/20 card-shadow">
+          <div class="text-xs text-brand-muted font-medium">同產業推估消費人次/月</div>
+          <div class="text-2xl font-extrabold text-brand-cocoa mt-1">43 <span class="text-xs font-semibold">萬次</span></div>
+          <div class="text-[11px] text-brand-muted mt-1">平均每人月消費約 1.48 次</div>
+        </div>
+        <div class="bg-brand-card rounded-2xl p-4 border border-brand-caramel/20 card-shadow">
+          <div class="text-xs text-brand-muted font-medium">同產業推估總營業額/月</div>
+          <div class="text-2xl font-extrabold text-brand-caramelDark mt-1">8,574 <span class="text-xs font-semibold">萬元</span></div>
+          <div class="text-[11px] text-brand-muted mt-1">跨產業總市場規模 19,781 萬元</div>
+        </div>
+        <div class="bg-brand-card rounded-2xl p-4 border border-brand-caramel/20 card-shadow">
+          <div class="text-xs text-brand-muted font-medium">單店平均月營業額</div>
+          <div class="text-2xl font-extrabold text-brand-cocoa mt-1">152 <span class="text-xs font-semibold">萬元</span></div>
+          <div class="text-[11px] text-brand-muted mt-1">最高 725 萬｜最低 40 萬｜均價 $213</div>
+        </div>
+      </div>
+
+      <!-- 通路類型分布圖 + 土地利用指標 + 指標品牌 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 周遭通路類型分布 -->
+        <div class="lg:col-span-5 bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-base text-brand-cocoa">周遭通路類型分布</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-brick text-brand-cream text-xs font-bold">商業活絡度 877</span>
+            </div>
+            <p class="text-xs text-brand-muted mb-4">餐飲與食品零售合計高達 65%，為典型高頻飲食生活圈</p>
+          </div>
+          <div class="relative h-60 w-full">
+            <canvas id="chartChannelMix"></canvas>
+          </div>
+          <div class="mt-4 pt-3 border-t border-brand-caramel/20 flex flex-wrap gap-1.5">
+            <span class="text-xs font-semibold text-brand-muted mr-1">商圈特徵標籤：</span>
+            <span class="px-2 py-0.5 rounded bg-brand-cream text-brand-cocoa text-xs font-medium border border-brand-caramel/25">交通要點</span>
+            <span class="px-2 py-0.5 rounded bg-brand-cream text-brand-cocoa text-xs font-medium border border-brand-caramel/25">銀行金融</span>
+            <span class="px-2 py-0.5 rounded bg-brand-cream text-brand-cocoa text-xs font-medium border border-brand-caramel/25">政府機關</span>
+            <span class="px-2 py-0.5 rounded bg-brand-cream text-brand-cocoa text-xs font-medium border border-brand-caramel/25">醫療機構</span>
+          </div>
+        </div>
+
+        <!-- 商業綜合指標 & 指標品牌 -->
+        <div class="lg:col-span-7 bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-5">
+          <div>
+            <h3 class="font-bold text-base text-brand-cocoa mb-3">區域土地利用結構（商業綜合指標）</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-3 rounded-xl bg-brand-brickLight border border-brand-brick/25 text-center">
+                <div class="text-xs text-brand-brick font-medium">建築利用</div>
+                <div class="text-xl font-extrabold text-brand-brick mt-0.5">45%</div>
+                <div class="text-[11px] text-brand-cocoa/75">密集住宅與商辦</div>
+              </div>
+              <div class="p-3 rounded-xl bg-brand-yolkLight border border-brand-yolk/40 text-center">
+                <div class="text-xs text-brand-caramelDark font-medium">遊憩利用</div>
+                <div class="text-xl font-extrabold text-brand-caramelDark mt-0.5">36%</div>
+                <div class="text-[11px] text-brand-cocoa/75">四號公園/國圖</div>
+              </div>
+              <div class="p-3 rounded-xl bg-brand-caramelLight border border-brand-caramel/30 text-center">
+                <div class="text-xs text-brand-cocoa font-medium">交通利用</div>
+                <div class="text-xl font-extrabold text-brand-cocoa mt-0.5">18%</div>
+                <div class="text-[11px] text-brand-cocoa/75">捷運與主幹道</div>
+              </div>
+              <div class="p-3 rounded-xl bg-brand-cream border border-brand-caramel/20 text-center">
+                <div class="text-xs text-brand-muted font-medium">公共利用</div>
+                <div class="text-xl font-extrabold text-brand-muted mt-0.5">1%</div>
+                <div class="text-[11px] text-brand-muted">公用事業設施</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-brand-caramel/20">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-base text-brand-cocoa">指標連鎖品牌進駐概況</h3>
+              <span class="text-xs font-semibold text-brand-brick">指標品牌消費人口：17 萬人/月</span>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <div class="text-xs font-bold text-brand-muted mb-1.5">領導品牌（代表性連鎖零售與餐飲）</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-lg bg-brand-cream border border-brand-caramel/25 text-xs font-bold text-brand-cocoa">7-ELEVEN <span class="text-brand-brick">×3</span></span>
+                  <span class="px-3 py-1 rounded-lg bg-brand-cream border border-brand-caramel/25 text-xs font-bold text-brand-cocoa">全家便利商店 <span class="text-brand-brick">×3</span></span>
+                  <span class="px-3 py-1 rounded-lg bg-brand-cream border border-brand-caramel/25 text-xs font-bold text-brand-cocoa">屈臣氏 <span class="text-brand-brick">×2</span></span>
+                  <span class="px-3 py-1 rounded-lg bg-brand-cream border border-brand-caramel/25 text-xs font-bold text-brand-cocoa">麥當勞 <span class="text-brand-brick">×1</span></span>
+                  <span class="px-3 py-1 rounded-lg bg-brand-cream border border-brand-caramel/25 text-xs font-bold text-brand-cocoa">康是美 <span class="text-brand-brick">×1</span></span>
+                  <span class="px-3 py-1 rounded-lg bg-brand-cream border border-brand-caramel/25 text-xs font-bold text-brand-cocoa">NET <span class="text-brand-brick">×1</span></span>
+                  <span class="px-3 py-1 rounded-lg bg-brand-cream border border-brand-caramel/25 text-xs font-bold text-brand-cocoa">爭鮮 <span class="text-brand-brick">×1</span></span>
+                  <span class="px-3 py-1 rounded-lg bg-brand-cream border border-brand-caramel/25 text-xs font-bold text-brand-cocoa">可不可熟成紅茶 <span class="text-brand-brick">×1</span></span>
+                  <span class="px-3 py-1 rounded-lg bg-brand-cream border border-brand-caramel/25 text-xs font-bold text-brand-cocoa">萊爾富 <span class="text-brand-brick">×1</span></span>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-xs font-bold text-brand-muted mb-1.5">知名品牌（特色餐飲與食品專賣）</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-brand-yolkLight/80 border border-brand-yolk/50 text-xs font-medium text-brand-cocoa">義美 (1)</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-brand-yolkLight/80 border border-brand-yolk/50 text-xs font-medium text-brand-cocoa">聖德科斯 (1)</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-brand-yolkLight/80 border border-brand-yolk/50 text-xs font-medium text-brand-cocoa">12MINI快煮鍋 (1)</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-brand-yolkLight/80 border border-brand-yolk/50 text-xs font-medium text-brand-cocoa">養鍋 (1)</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-brand-yolkLight/80 border border-brand-yolk/50 text-xs font-medium text-brand-cocoa">肉多多火鍋 (1)</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-brand-yolkLight/80 border border-brand-yolk/50 text-xs font-medium text-brand-cocoa">達利早餐 (1)</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-brand-yolkLight/80 border border-brand-yolk/50 text-xs font-medium text-brand-cocoa">洪瑞珍 (1)</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-brand-yolkLight/80 border border-brand-yolk/50 text-xs font-medium text-brand-cocoa">麥園蛋糕 (1)</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-brand-yolkLight/80 border border-brand-yolk/50 text-xs font-medium text-brand-cocoa">晶碩 (1)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模組四：人口結構與來客時段分析 -->
+    <!-- ===================================================================== -->
+    <section id="mod-4" class="report-module scroll-mt-32 space-y-6">
+      <div class="border-b border-brand-caramel/25 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-cream bg-brand-brick px-2.5 py-1 rounded-md">MODULE 04</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-cocoa mt-2">雙軌人口結構對照與平假日來客時段分析</h2>
+        <p class="text-sm text-brand-muted mt-1">對比「政府戶籍常住人口（1.2萬人）」與「東方線上消費人流（29萬人）」，精準掌握客群輪廓與尖峰時段。</p>
+      </div>
+
+      <!-- 雙軌人口結構對照 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 左卡：東方線上消費人口統計（29萬人） -->
+        <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-brand-cream bg-brand-caramel px-2 py-0.5 rounded">東方線上消費人流數據</span>
+              <h3 class="font-bold text-base sm:text-lg text-brand-cocoa mt-1">實際消費人口結構（總計 29 萬人）</h3>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-brand-muted block">女性消費佔比</span>
+              <span class="text-xl font-extrabold text-brand-brick">58%</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <div class="relative h-52">
+              <canvas id="chartConsumerAge"></canvas>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div class="p-3 rounded-xl bg-brand-cream border border-brand-caramel/20">
+                <div class="font-bold text-brand-cocoa mb-1">消費性別與年齡主力</div>
+                <p class="text-brand-muted leading-relaxed">
+                  <strong>女性佔 58%</strong>（男性 42%）；消費年齡高度集中於 <strong>30-39歲 (26%)</strong>、<strong>40-49歲 (22%)</strong> 與 <strong>20-29歲 (20%)</strong>，青壯年與家庭主婦為消費核心。
+                </p>
+              </div>
+              <div class="p-3 rounded-xl bg-brand-yolkLight/80 border border-brand-yolk/50">
+                <div class="font-bold text-brand-cocoa mb-1.5">人流消費結構（屬性拆解）</div>
+                <div class="space-y-1 text-brand-cocoa/90">
+                  <div class="flex justify-between"><span>• 流動消費人口（通勤/過路）</span><strong>60%</strong></div>
+                  <div class="flex justify-between"><span>• 全時段消費人口（在地生活）</span><strong>21%</strong></div>
+                  <div class="flex justify-between"><span>• 白天消費人口（08:00-19:59）</span><strong>10%</strong></div>
+                  <div class="flex justify-between"><span>• 夜晚消費人口（20:00-07:59）</span><strong>9%</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右卡：政府戶籍人口統計（1.2萬人） -->
+        <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-brand-cocoa bg-brand-caramelLight px-2 py-0.5 rounded border border-brand-caramel/30">政府戶籍統計資料</span>
+              <h3 class="font-bold text-base sm:text-lg text-brand-cocoa mt-1">在地常住設籍人口（1.2 萬人 / 5,827 戶）</h3>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-brand-muted block">人均年所得</span>
+              <span class="text-xl font-extrabold text-brand-caramelDark">105 萬元</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <div class="relative h-52">
+              <canvas id="chartResidentAge"></canvas>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-brand-cream border border-brand-caramel/20">
+                <div class="font-bold text-brand-cocoa mb-1">在地熟齡與高學歷特徵</div>
+                <p class="text-brand-muted leading-relaxed">
+                  戶籍人口中 <strong>50歲以上高達 52%</strong>，女性佔 55%（男性 45%）。教育程度大專以上合計達 <strong>69%</strong>（大學 40%、碩士 14%、專科 13%、博士 2%）。
+                </p>
+              </div>
+              <div class="p-3 rounded-xl bg-brand-cream border border-brand-caramel/20">
+                <div class="font-bold text-brand-cocoa mb-1">婚姻狀況與家庭型態</div>
+                <div class="flex flex-wrap gap-x-3 gap-y-1 text-brand-muted">
+                  <span>有偶：<strong>49%</strong></span>
+                  <span>未婚：<strong>35%</strong></span>
+                  <span>喪偶：<strong>9%</strong></span>
+                  <span>離婚：<strong>7%</strong></span>
+                </div>
+                <p class="text-[11px] text-brand-brick font-medium mt-1">→ 熟齡高所得家庭對「養生年菜、初一十五茹素、節慶伴手禮」具備穩定剛性需求。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 互動式平假日來客時段分布圖 -->
+      <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-brand-cocoa">區域來客時段分布（平假日全時段消費人口比例）</h3>
+            <p class="text-xs text-brand-muted mt-0.5">晚間 17:00–22:00 為絕對黃金尖峰（47.0%），假日午間 11:00–14:00 顯著攀升至 33.0%</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-brand-cream p-1 rounded-xl border border-brand-caramel/25">
+            <button onclick="updateTimeChart('all')" data-time="all" class="time-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-caramel text-brand-cream cursor-pointer">不分平假日</button>
+            <button onclick="updateTimeChart('weekday')" data-time="weekday" class="time-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-brand-muted hover:text-brand-cocoa cursor-pointer">平日 (週一~五)</button>
+            <button onclick="updateTimeChart('weekend')" data-time="weekend" class="time-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-brand-muted hover:text-brand-cocoa cursor-pointer">假日 (週六~日)</button>
+            <button onclick="updateTimeChart('compare')" data-time="compare" class="time-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-brand-muted hover:text-brand-cocoa cursor-pointer">平假日對比</button>
+          </div>
+        </div>
+
+        <div class="relative h-64 sm:h-72 w-full">
+          <canvas id="chartVisitorTime"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模組五：租金趨勢與交通生活機能 -->
+    <!-- ===================================================================== -->
+    <section id="mod-5" class="report-module scroll-mt-32 space-y-6">
+      <div class="border-b border-brand-caramel/25 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-cream bg-brand-brick px-2.5 py-1 rounded-md">MODULE 05</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-cocoa mt-2">區域租金趨勢與交通生活機能（POI 盤點）</h2>
+        <p class="text-sm text-brand-muted mt-1">評估 25Q4 至 26Q3 單坪承租租金走勢、損益試算模擬，以及 300m 內大眾運輸與公共設施。</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 左側 7 欄：租金趨勢圖 + 坪數租金試算器 -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-base sm:text-lg text-brand-cocoa">區域承租租金行情與趨勢（25Q4 – 26Q3）</h3>
+              <span class="text-xs text-brand-muted">單位：新台幣 元/坪</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="p-3 rounded-xl bg-brand-yolkLight/80 border border-brand-yolk/60">
+                <div class="text-[11px] text-brand-muted">中位數租金 (巷弄參考)</div>
+                <div class="text-lg font-extrabold text-brand-brick">1,303 <span class="text-xs font-normal">/坪</span></div>
+              </div>
+              <div class="p-3 rounded-xl bg-brand-cream border border-brand-caramel/20">
+                <div class="text-[11px] text-brand-muted">區域平均承租租金</div>
+                <div class="text-lg font-extrabold text-brand-cocoa">1,860 <span class="text-xs font-normal">/坪</span></div>
+              </div>
+              <div class="p-3 rounded-xl bg-brand-cream border border-brand-caramel/20">
+                <div class="text-[11px] text-brand-muted">最高租金 (主幹道角店)</div>
+                <div class="text-lg font-extrabold text-brand-caramelDark">5,564 <span class="text-xs font-normal">/坪</span></div>
+              </div>
+              <div class="p-3 rounded-xl bg-brand-cream border border-brand-caramel/20">
+                <div class="text-[11px] text-brand-muted">最低租金</div>
+                <div class="text-lg font-extrabold text-brand-muted">532 <span class="text-xs font-normal">/坪</span></div>
+              </div>
+            </div>
+
+            <div class="relative h-60 w-full">
+              <canvas id="chartRentTrend"></canvas>
+            </div>
+          </div>
+
+          <!-- 互動式坪數與租金試算小工具 -->
+          <div class="bg-gradient-to-br from-brand-yolkLight to-brand-card rounded-2xl p-5 sm:p-6 border border-brand-yolk card-shadow space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xs font-bold text-brand-cream bg-brand-brick px-2 py-0.5 rounded">開店財務試算工具</span>
+                <h3 class="font-bold text-base sm:text-lg text-brand-cocoa mt-1">預估店面坪數與月租金／營收目標試算</h3>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-brand-muted block">設定坪數</span>
+                <span id="calc-sqm-display" class="text-2xl font-extrabold text-brand-brick">25 坪</span>
+              </div>
+            </div>
+
+            <div>
+              <input type="range" id="calc-sqm-slider" min="10" max="60" value="25" oninput="calculateRent()" class="w-full accent-brand-brick cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-brand-muted mt-1">
+                <span>10 坪 (精巧外帶店)</span>
+                <span>25 坪 (標準社區展示店)</span>
+                <span>40 坪 (含試吃諮詢體驗店)</span>
+                <span>60 坪 (旗艦店)</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div class="bg-brand-card p-3.5 rounded-xl border border-brand-caramel/30">
+                <div class="text-xs text-brand-muted">依中位數 (1,303元/坪) 預估</div>
+                <div id="calc-rent-median" class="text-xl font-extrabold text-brand-brick mt-0.5">$32,575 <span class="text-xs font-normal text-brand-muted">/月</span></div>
+                <div class="text-[11px] text-brand-muted mt-1">建議月營收目標：<span id="calc-rev-median" class="font-bold text-brand-cocoa">$32.6 萬</span> (租售比10%)</div>
+              </div>
+              <div class="bg-brand-card p-3.5 rounded-xl border border-brand-caramel/30">
+                <div class="text-xs text-brand-muted">依區域均價 (1,860元/坪) 預估</div>
+                <div id="calc-rent-avg" class="text-xl font-extrabold text-brand-caramelDark mt-0.5">$46,500 <span class="text-xs font-normal text-brand-muted">/月</span></div>
+                <div class="text-[11px] text-brand-muted mt-1">建議月營收目標：<span id="calc-rev-avg" class="font-bold text-brand-cocoa">$46.5 萬</span> (租售比10%)</div>
+              </div>
+              <div class="bg-brand-card p-3.5 rounded-xl border border-brand-brick/25">
+                <div class="text-xs text-brand-muted">對比同區單店均營收 (152萬)</div>
+                <div id="calc-benchmark" class="text-xl font-extrabold text-brand-cocoa mt-0.5">僅需達標 21%</div>
+                <div class="text-[11px] text-brand-brick font-medium mt-1">巷弄店面具備極佳獲利安全邊際</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側 5 欄：交通與周邊重要設施 POI 清單 -->
+        <div class="lg:col-span-5 bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-4">
+          <h3 class="font-bold text-base sm:text-lg text-brand-cocoa">半徑 300m 交通與生活機能（POI 設施）</h3>
+          <p class="text-xs text-brand-muted">高密度大眾運輸與全聯、圖書館、銀行群聚，創造穩定自然人流</p>
+
+          <div class="space-y-3 text-xs">
+            <!-- 軌道與公車 -->
+            <div class="p-3.5 rounded-xl bg-brand-yolkLight/75 border border-brand-yolk/60">
+              <div class="font-bold text-brand-cocoa flex items-center justify-between mb-1.5">
+                <span>🚇 捷運與大眾運輸</span>
+                <span class="bg-brand-brick text-brand-cream px-2 py-0.5 rounded-full text-[11px]">步行 1 分鐘內</span>
+              </div>
+              <ul class="space-y-1 text-brand-cocoa">
+                <li>• <strong>北捷永安市場站-出入口</strong>：距離僅 <strong>58m</strong>（出口_003 距離 78m）</li>
+                <li>• <strong>公車站牌（共 40 站點）</strong>：捷運永安市場站 (59~76m)、中安街 (87m)、八二三紀念公園 (105m)、中和路口 (159m)、永安市場永貞路 (232m)</li>
+                <li>• <strong>YouBike 2.0</strong>：捷運永安市場站 (218m)</li>
+              </ul>
+            </div>
+
+            <!-- 停車與加油 -->
+            <div class="p-3.5 rounded-xl bg-brand-cream border border-brand-caramel/20">
+              <div class="font-bold text-brand-cocoa mb-1.5">🅿️ 停車場與汽機車補給（3 處停車場）</div>
+              <ul class="space-y-1 text-brand-muted">
+                <li>• 漢傑永安市場站地下停車場 (113m)、國雲國立臺灣圖書館地下場 (145m)、Times永和中和路場 (223m)、中油永和站 (126m)</li>
+              </ul>
+            </div>
+
+            <!-- 文化休憩與量販超市 -->
+            <div class="p-3.5 rounded-xl bg-brand-cream border border-brand-caramel/20">
+              <div class="font-bold text-brand-cocoa mb-1.5">📚 文化休憩、超市量販與醫療</div>
+              <ul class="space-y-1 text-brand-muted">
+                <li>• <strong>文教休憩</strong>：四號公園文創演藝廳 (136m)、國立臺灣圖書館 (151m)、鄰里公園 (221m)</li>
+                <li>• <strong>超市零售 (3)</strong>：樂家康永和永安店 (107m)、全聯永安捷運店 (120m)、燦坤中和店 (233m)</li>
+                <li>• <strong>連鎖超商 (7)</strong>：萊爾富 (74m)、全家 (82m/221m/237m)、7-11 (87m/88m/239m)</li>
+                <li>• <strong>醫療與幼教</strong>：永和復康醫院 (165m)、育圃/嘉樂/喬幼幼兒園 (131~262m)</li>
+              </ul>
+            </div>
+
+            <!-- 金融機構 -->
+            <div class="p-3.5 rounded-xl bg-brand-cream border border-brand-caramel/20">
+              <div class="font-bold text-brand-cocoa mb-1.5">🏦 金融機構群聚（6 間分行帶來商務人流）</div>
+              <p class="text-brand-muted leading-relaxed">
+                遠東商銀 (79m)、凱基銀行 (100m)、永豐金證券 (105m)、臺灣企銀 (172m)、玉山銀行 (230m)、台北富邦銀行 (259m)
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模組六：樂活e棧（栗園）實體門市空間規劃與營運策略建議 -->
+    <!-- ===================================================================== -->
+    <section id="mod-6" class="report-module scroll-mt-32 space-y-6">
+      <div class="border-b border-brand-caramel/25 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-cream bg-brand-brick px-2.5 py-1 rounded-md">MODULE 06</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-cocoa mt-2">樂活e棧（栗園）實體門市空間規劃與營運策略</h2>
+        <p class="text-sm text-brand-muted mt-1">依據「01 設備配置圖」建構顧客參觀選購與店員補貨分離雙動線，並結合商圈數據提出落地營運建議。</p>
+      </div>
+
+      <!-- 門市空間配置與雙動線互動示意圖 -->
+      <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-brand-cocoa">01 設備配置圖與雙向動線規劃（樂活e棧 栗園門市）</h3>
+            <p class="text-xs text-brand-muted mt-0.5">點擊分區區塊可檢視陳列商品與營運功能說明，支援切換顯示顧客/補貨動線</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button onclick="toggleFlow('customer')" id="btn-flow-customer" class="px-3 py-1.5 rounded-lg bg-brand-brick text-brand-cream font-semibold flex items-center gap-1.5 cursor-pointer">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-yolk inline-block"></span> 顧客參觀選購動線
+            </button>
+            <button onclick="toggleFlow('staff')" id="btn-flow-staff" class="px-3 py-1.5 rounded-lg bg-brand-caramel text-brand-cream font-semibold flex items-center gap-1.5 cursor-pointer">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-cream inline-block"></span> 店員補貨／備貨動線
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- 左側 8 欄：互動式平面配置圖 SVG（日系昭和洋食暖木色調） -->
+          <div class="lg:col-span-8 bg-[#F3E8D4] rounded-2xl p-3 sm:p-4 border border-brand-caramel/30 overflow-x-auto">
+            <svg viewBox="0 0 820 540" class="w-full h-auto min-w-[620px] select-none" role="img" aria-label="樂活e棧栗園門市設備配置與動線圖">
+              <!-- 背景外牆 -->
+              <rect x="20" y="20" width="780" height="470" rx="18" fill="#FFFDF8" stroke="#3E2D23" stroke-width="4" />
+
+              <!-- 區域 1: 後場備貨/收納區 (左上~中上) -->
+              <g onclick="selectStoreZone('storage')" class="cursor-pointer group">
+                <rect x="40" y="36" width="440" height="82" rx="10" fill="#F4E5D0" stroke="#B87A4B" stroke-width="1.5" class="group-hover:opacity-90 transition" />
+                <text x="260" y="72" text-anchor="middle" fill="#3E2D23" font-size="15" font-weight="800">備貨 ／ 收納區（後場冷鏈與常溫倉儲）</text>
+                <text x="260" y="94" text-anchor="middle" fill="#6E584B" font-size="11">高效率理貨、冷凍庫存與包材收納</text>
+              </g>
+
+              <!-- 區域 2: 獨立隔間 (右上) -->
+              <g onclick="selectStoreZone('room')" class="cursor-pointer group">
+                <rect x="500" y="36" width="280" height="125" rx="10" fill="#FAF3E3" stroke="#8C7365" stroke-width="1.5" stroke-dasharray="4 3" class="group-hover:opacity-90 transition" />
+                <text x="640" y="92" text-anchor="middle" fill="#3E2D23" font-size="15" font-weight="800">獨立隔間</text>
+                <text x="640" y="114" text-anchor="middle" fill="#6E584B" font-size="12">（依現場用途：行政辦公／冷凍設備機房）</text>
+              </g>
+
+              <!-- 區域 3: 試吃 / 諮詢區 (中上偏左) -->
+              <g onclick="selectStoreZone('tasting')" class="cursor-pointer group">
+                <rect x="195" y="135" width="180" height="72" rx="12" fill="#FBF0D9" stroke="#E5A95C" stroke-width="2" class="group-hover:opacity-90 transition" />
+                <text x="285" y="168" text-anchor="middle" fill="#A84A3E" font-size="14" font-weight="800">試吃 ／ 諮詢區</text>
+                <text x="285" y="188" text-anchor="middle" fill="#6E584B" font-size="11">年菜體驗・營養飲控諮詢</text>
+              </g>
+
+              <!-- 區域 4: 食品區 (左壁上段) -->
+              <g onclick="selectStoreZone('food')" class="cursor-pointer group">
+                <rect x="40" y="135" width="125" height="105" rx="10" fill="#F4E5D0" stroke="#B87A4B" stroke-width="1.5" class="group-hover:opacity-90 transition" />
+                <text x="102" y="182" text-anchor="middle" fill="#3E2D23" font-size="14" font-weight="800">食品區</text>
+                <text x="102" y="202" text-anchor="middle" fill="#6E584B" font-size="11">乾貨・常溫食品</text>
+              </g>
+
+              <!-- 區域 5: 大豆製品區 (左壁下段) -->
+              <g onclick="selectStoreZone('soy')" class="cursor-pointer group">
+                <rect x="40" y="255" width="125" height="105" rx="10" fill="#F9EBE3" stroke="#C47D5B" stroke-width="1.5" class="group-hover:opacity-90 transition" />
+                <text x="102" y="302" text-anchor="middle" fill="#A84A3E" font-size="14" font-weight="800">大豆製品區</text>
+                <text x="102" y="322" text-anchor="middle" fill="#6E584B" font-size="11">豆腐・豆干・豆漿</text>
+              </g>
+
+              <!-- 區域 6: 中央商品展示島櫃 -->
+              <g onclick="selectStoreZone('island')" class="cursor-pointer group">
+                <rect x="235" y="232" width="240" height="110" rx="14" fill="#B87A4B" stroke="#3E2D23" stroke-width="2" class="group-hover:opacity-95 transition" />
+                <text x="355" y="282" text-anchor="middle" fill="#FAF3E3" font-size="16" font-weight="800">商品展示島櫃</text>
+                <text x="355" y="305" text-anchor="middle" fill="#FBF0D9" font-size="12">（精選・人氣商品・當季主推）</text>
+              </g>
+
+              <!-- 區域 7: 低卡蒟蒻區 (右壁上段) -->
+              <g onclick="selectStoreZone('konjac')" class="cursor-pointer group">
+                <rect x="645" y="180" width="135" height="105" rx="10" fill="#F4E5D0" stroke="#B87A4B" stroke-width="1.5" class="group-hover:opacity-90 transition" />
+                <text x="712" y="228" text-anchor="middle" fill="#3E2D23" font-size="14" font-weight="800">低卡蒟蒻區</text>
+                <text x="712" y="248" text-anchor="middle" fill="#6E584B" font-size="11">蒟蒻麵・蒟蒻零食</text>
+              </g>
+
+              <!-- 區域 8: 零食區 (右壁下段) -->
+              <g onclick="selectStoreZone('snack')" class="cursor-pointer group">
+                <rect x="645" y="300" width="135" height="115" rx="10" fill="#FBF0D9" stroke="#E5A95C" stroke-width="1.5" class="group-hover:opacity-90 transition" />
+                <text x="712" y="352" text-anchor="middle" fill="#3E2D23" font-size="14" font-weight="800">零食區</text>
+                <text x="712" y="372" text-anchor="middle" fill="#6E584B" font-size="11">堅果・健康零食等</text>
+              </g>
+
+              <!-- 區域 9: 收銀 / 服務櫃台 (左下) -->
+              <g onclick="selectStoreZone('cashier')" class="cursor-pointer group">
+                <rect x="40" y="382" width="190" height="85" rx="12" fill="#3E2D23" stroke="#241913" stroke-width="2" class="group-hover:opacity-95 transition" />
+                <text x="135" y="420" text-anchor="middle" fill="#FAF3E3" font-size="15" font-weight="800">收銀 ／ 服務櫃台</text>
+                <text x="135" y="442" text-anchor="middle" fill="#E5A95C" font-size="11">快速結帳・預購取貨・會員服務</text>
+              </g>
+
+              <!-- 區域 10: 節慶禮盒 / 促銷區 (中下入口處) -->
+              <g onclick="selectStoreZone('gift')" class="cursor-pointer group">
+                <rect x="425" y="375" width="185" height="75" rx="12" fill="#F7E4E1" stroke="#A84A3E" stroke-width="1.5" class="group-hover:opacity-90 transition" />
+                <text x="517" y="408" text-anchor="middle" fill="#A84A3E" font-size="14" font-weight="800">節慶禮盒 ／ 促銷區</text>
+                <text x="517" y="428" text-anchor="middle" fill="#6E584B" font-size="11">入口第一視覺・送禮伴手禮</text>
+              </g>
+
+              <!-- 主要入口標示 (底部中央偏左) -->
+              <rect x="275" y="472" width="130" height="36" rx="18" fill="#A84A3E" />
+              <text x="340" y="495" text-anchor="middle" fill="#FAF3E3" font-size="13" font-weight="800">▲ 主要入口（顧客進出）</text>
+
+              <!-- 櫥窗展示區標示 (底部右側) -->
+              <rect x="625" y="476" width="150" height="28" rx="8" fill="#FBF0D9" stroke="#E5A95C" stroke-width="1.5" />
+              <text x="700" y="495" text-anchor="middle" fill="#3E2D23" font-size="12" font-weight="700">樂活e棧 品牌形象櫥窗</text>
+
+              <!-- 店員補貨動線 (蛋黃暖橘虛線) -->
+              <g id="svg-flow-staff">
+                <path d="M 220 118 L 180 185 L 180 330" fill="none" stroke="#E5A95C" stroke-width="3.5" stroke-linecap="round" class="flow-dash-staff" />
+                <path d="M 300 118 L 495 118 L 540 190" fill="none" stroke="#E5A95C" stroke-width="3.5" stroke-linecap="round" class="flow-dash-staff" />
+                <circle cx="180" cy="330" r="5" fill="#E5A95C" />
+                <circle cx="540" cy="190" r="5" fill="#E5A95C" />
+              </g>
+
+              <!-- 顧客參觀選購動線 (暗磚紅虛線逆時針環繞) -->
+              <g id="svg-flow-customer">
+                <path d="M 355 468 L 355 430 Q 355 415 375 415 L 590 415 Q 620 415 620 380 L 620 215 Q 620 195 590 195 L 400 195" fill="none" stroke="#A84A3E" stroke-width="4" stroke-linecap="round" class="flow-dash-customer" />
+                <path d="M 215 215 Q 195 215 195 240 L 195 345 Q 195 365 220 365 L 285 365 Q 305 365 305 390 L 305 468" fill="none" stroke="#A84A3E" stroke-width="4" stroke-linecap="round" class="flow-dash-customer" />
+                <polygon points="305,472 298,458 312,458" fill="#A84A3E" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- 右側 4 欄：空間分區詳解與五大規劃重點 -->
+          <div class="lg:col-span-4 space-y-4">
+            <div id="store-zone-detail" class="p-4 rounded-2xl bg-brand-yolkLight/85 border border-brand-yolk space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-brand-brick uppercase">分區機能檢視</span>
+                <span class="text-[11px] text-brand-muted">點擊左側平面圖切換</span>
+              </div>
+              <h4 id="zone-title" class="text-base font-extrabold text-brand-cocoa">整體動線：逆時針黃金環狀設計</h4>
+              <p id="zone-desc" class="text-xs text-brand-cocoa/85 leading-relaxed">
+                顧客自「主要入口」進入後，右側由「節慶禮盒／促銷區」作為第一視覺吸睛點，引導沿右側「零食區 → 低卡蒟蒻區」深入店內，經中央「商品展示島櫃」與後方「試吃／諮詢區」體驗後，順勢轉向左側「食品區 → 大豆製品區」冷鏈生鮮採買，最後於左下「收銀／服務櫃台」結帳離店，動線零死角。
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-brand-cream border border-brand-caramel/25 space-y-2.5">
+              <h4 class="font-bold text-sm text-brand-cocoa">門市五大規劃重點</h4>
+              <ul class="space-y-2 text-xs text-brand-muted">
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-brick font-bold">✔</span>
+                  <span><strong class="text-brand-cocoa">動線流暢、視線開闊：</strong>中央島櫃採中低高度陳列，確保入口處可一眼望穿後方試吃區與兩側商品牆。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-brick font-bold">✔</span>
+                  <span><strong class="text-brand-cocoa">商品分類清晰：</strong>常溫乾貨、低卡蒟蒻、健康零食與低溫大豆製品分區明確，縮短通勤族決策時間。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-brick font-bold">✔</span>
+                  <span><strong class="text-brand-cocoa">試吃諮詢互動：</strong>針對高單價素食年菜與蒟蒻麵設置試吃桌，有效提升轉換率與客單價。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-brick font-bold">✔</span>
+                  <span><strong class="text-brand-cocoa">收銀服務便利：</strong>緊鄰出口左側，兼顧快速結帳與電商預購門市自取核銷。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-brick font-bold">✔</span>
+                  <span><strong class="text-brand-cocoa">備貨補貨高效率：</strong>後場備貨區直接對接左右兩側貨架走廊，尖峰補貨不干擾顧客選購。</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 數據驅動開店落地策略總結 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-brand-card rounded-2xl p-5 border border-brand-caramel/20 card-shadow space-y-2">
+          <div class="w-9 h-9 rounded-xl bg-brand-brick text-brand-cream font-extrabold flex items-center justify-center text-sm">01</div>
+          <h4 class="font-extrabold text-base text-brand-cocoa">雙軌商品與包裝策略</h4>
+          <p class="text-xs text-brand-muted leading-relaxed">
+            針對 <strong>58% 女性</strong>與 <strong>20-49歲通勤族 (68%)</strong>，將 PChome 多入組拆分為單人/雙人輕量包（$150~$350），主推低卡蒟蒻麵、巴斯克/生乳捲午茶；同時保留大份量素食年菜與禮盒（$900~$1,700），服務在地 <strong>52% 熟齡高所得家庭</strong>。
+          </p>
+        </div>
+
+        <div class="bg-brand-card rounded-2xl p-5 border border-brand-caramel/20 card-shadow space-y-2">
+          <div class="w-9 h-9 rounded-xl bg-brand-caramel text-brand-cream font-extrabold flex items-center justify-center text-sm">02</div>
+          <h4 class="font-extrabold text-base text-brand-cocoa">雙尖峰時段營運節奏</h4>
+          <p class="text-xs text-brand-muted leading-relaxed">
+            順應 <strong>17:00–22:00 晚間尖峰 (47.0%)</strong>，於 16:30 後加強熟食料理包、豆腐豆干與即食晚餐陳列與試吃，攔截永安市場站出站返家人潮；假日則強化 <strong>11:00–14:00 午間 (33.0%)</strong> 四號公園家庭客與伴手禮推廣。
+          </p>
+        </div>
+
+        <div class="bg-brand-card rounded-2xl p-5 border border-brand-caramel/20 card-shadow space-y-2">
+          <div class="w-9 h-9 rounded-xl bg-brand-yolk text-brand-cocoa font-extrabold flex items-center justify-center text-sm">03</div>
+          <h4 class="font-extrabold text-base text-brand-cocoa">OMO 線上線下導流閉環</h4>
+          <p class="text-xs text-brand-muted leading-relaxed">
+            發揮樂活e棧既有電商優勢，實體門市作為「體驗＋即時補貨站」，提供<strong>「門市試吃體驗 → 掃碼訂購大組數年菜禮盒宅配」</strong>及<strong>「線上預購 → 永安市場門市免運自取」</strong>，兼顧坪效與高客單價表現。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 模組七：研究團隊 / 小組成員名單（預留中文名稱與分工補填欄位） -->
+    <!-- ===================================================================== -->
+    <section id="mod-7" class="report-module scroll-mt-32 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-brand-caramel/25 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-cream bg-brand-brick px-2.5 py-1 rounded-md">MODULE 07</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-brand-cocoa mt-2">研究團隊 ／ 調查小組成員</h2>
+          <p class="text-sm text-brand-muted mt-1">11501 商圈經營與商店規劃｜樂活e棧（栗園）商圈選址調查報告</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="team-save-status" class="text-xs text-brand-muted bg-brand-card px-3 py-1.5 rounded-xl border border-brand-caramel/25">
+            支援點擊欄位直接補填（自動暫存）
+          </span>
+          <button onclick="resetTeamInputs()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-cream text-brand-muted hover:text-brand-brick border border-brand-caramel/25 transition cursor-pointer">
+            清空重填
+          </button>
+        </div>
+      </div>
+
+      <!-- 課程與研究專案資訊橫幅 -->
+      <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 rounded-xl bg-brand-cream border border-brand-caramel/25">
+          <div class="space-y-1">
+            <div class="text-xs font-bold text-brand-brick">課程與專題名稱</div>
+            <div class="text-base sm:text-lg font-extrabold text-brand-cocoa">11501 商圈經營與商店規劃｜樂活e棧（栗園）商圈選址調查報告</div>
+          </div>
+          <div class="text-xs text-brand-muted md:text-right">
+            <div>小組成員人數：<strong class="text-brand-cocoa">6 位</strong></div>
+            <div class="mt-0.5">中文名稱欄位已留空，可直接點擊輸入補上</div>
+          </div>
+        </div>
+
+        <!-- 小組成員名單表格（依提供之學號順序排列） -->
+        <div class="overflow-x-auto border border-brand-caramel/25 rounded-xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-brand-caramel text-brand-cream">
+                <th class="py-3 px-4 font-semibold w-20 text-center">項次</th>
+                <th class="py-3 px-4 font-semibold w-40">學號</th>
+                <th class="py-3 px-4 font-semibold w-56">中文名稱（待補填）</th>
+                <th class="py-3 px-4 font-semibold">調查分工與負責項目（選填）</th>
+              </tr>
+            </thead>
+            <tbody id="team-members-tbody" class="divide-y divide-brand-caramel/15 bg-brand-card">
+              <!-- 由 JS 動態渲染並支援即時編輯與 localStorage 儲存 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾版權與資料來源聲明 -->
+  <footer class="bg-brand-card border-t border-brand-caramel/25 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-muted">
+      <div>
+        <strong class="text-brand-cocoa">樂活e棧（栗園）商圈經營與商店規劃調查網頁版</strong>
+        <p class="mt-1">資料整合來源：《樂活e棧11501 商圈經營與商店規劃簡報》＆《GooSpots 好金點商圈選址系統數據報告 (2026 Q3)》</p>
+      </div>
+      <div class="text-center sm:text-right">
+        <p>評估標的：新北市中和區中和路400巷19號（半徑 300m 分析圈）</p>
+        <p class="mt-0.5">© 2026 商圈調查與選址分析報告</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JavaScript 資料集與互動邏輯 -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. PChome 24h 代表商品資料（五大主力販售類別）
+    const productsData = [
+      // 一、圍爐年菜・暖心大菜（6 項）
+      { cat: 'newyear', catName: '圍爐年菜・暖心大菜', name: '白木耳露 1000g×2盒', spec: '低溫｜素食年菜｜固形物100g/盒', price: 1358, origPrice: 1469, tag: '最高折300' },
+      { cat: 'newyear', catName: '圍爐年菜・暖心大菜', name: '珍饌糖醋魚 400g×1盒', spec: '預購低溫｜素食年菜', price: 969, origPrice: 1459, tag: '熱銷年菜' },
+      { cat: 'newyear', catName: '圍爐年菜・暖心大菜', name: '鳳眼果南洋綠咖哩 800g×1盒', spec: '預購低溫｜蛋奶素', price: 1119, origPrice: 1219, tag: '滿990折100' },
+      { cat: 'newyear', catName: '圍爐年菜・暖心大菜', name: '御品麻油猴頭菇煲 900g×1盒', spec: '預購低溫｜蛋素｜固形物450g', price: 1119, origPrice: 1219, tag: '滿990折100' },
+      { cat: 'newyear', catName: '圍爐年菜・暖心大菜', name: '元氣大補湯 1400g×1盒', spec: '預購低溫｜素食年菜湯品', price: 1249, origPrice: 1899, tag: '超值66折' },
+      { cat: 'newyear', catName: '圍爐年菜・暖心大菜', name: '泰式月亮蝦餅 300g×1袋', spec: '預購低溫｜網購超熱銷蔬食', price: 779, origPrice: 1179, tag: '★ 4.0 好評' },
+
+      // 二、低卡輕食・蒟蒻麵專區（6 項）
+      { cat: 'konjac', catName: '低卡輕食・蒟蒻麵專區', name: '低卡蒟蒻麵 燕麥拉麵+濃湯 (共6份)', spec: '飲控首選｜飽足低熱量', price: 939, origPrice: 1179, tag: '均價 $156/份' },
+      { cat: 'konjac', catName: '低卡輕食・蒟蒻麵專區', name: '低卡蒟蒻麵 板條寬麵+醬 6入×2袋', spec: '共12份｜Q彈寬麵佐特調醬', price: 999, origPrice: 1249, tag: '均價 $83/份' },
+      { cat: 'konjac', catName: '低卡輕食・蒟蒻麵專區', name: '低卡蒟蒻麵 燕麥拉麵+醬 6入/袋', spec: '低溫｜低卡低熱量低GI', price: 909, origPrice: 969, tag: '最高折300' },
+      { cat: 'konjac', catName: '低卡輕食・蒟蒻麵專區', name: '低卡蒟蒻麵 燕麥涼麵+醬 6入×1袋', spec: '清爽消暑｜上班族輕食午餐', price: 969, origPrice: 1169, tag: '折價券適用' },
+      { cat: 'konjac', catName: '低卡輕食・蒟蒻麵專區', name: '低卡蒟蒻米 6入/袋 共1袋', spec: '低溫｜低糖・高膳食纖維・素食', price: 692, origPrice: 729, tag: '下單95折' },
+
+      // 三、人氣主食・飽足點心（4 項）
+      { cat: 'staple', catName: '人氣主食・飽足點心', name: '水晶餃任選4包 (10顆/包)', spec: '低溫｜奶素｜共40顆囤貨組', price: 935, origPrice: 995, tag: '最高折300' },
+      { cat: 'staple', catName: '人氣主食・飽足點心', name: '米豆粽子 6顆×3包 (共18顆)', spec: '預購低溫｜全素｜傳統端午美食', price: 1388, origPrice: 1499, tag: '全素人氣' },
+
+      // 四、節慶蛋糕・烘焙午茶（5 項）
+      { cat: 'cake', catName: '節慶蛋糕・烘焙午茶', name: '濃心焦香巴斯克蛋糕 6吋×1顆', spec: '預購低溫｜母親節/父親節/生日', price: 1029, origPrice: 1089, tag: '最高折300' },
+      { cat: 'cake', catName: '節慶蛋糕・烘焙午茶', name: '就是單純乳酪蛋糕 6吋×2顆', spec: '預購低溫｜雙顆分享組', price: 959, origPrice: 1019, tag: '均價 $479/顆' },
+      { cat: 'cake', catName: '節慶蛋糕・烘焙午茶', name: '造型蛋糕-初戀圓舞曲蛋糕 8吋×1顆', spec: '預購低溫｜水果鮮奶油慶生蛋糕', price: 1724, origPrice: 1835, tag: '8吋豪華款' },
+      { cat: 'cake', catName: '節慶蛋糕・烘焙午茶', name: '造型蛋糕-綠寶石奢華蛋糕 6吋×1顆', spec: '預購低溫｜新鮮綠葡萄奢華款', price: 1304, origPrice: 1415, tag: '★ 5.0 滿分' },
+
+      // 五、節慶禮盒・養生冰品甜食（8 項）
+      { cat: 'gift', catName: '節慶禮盒・養生冰品甜食', name: '繽紛蒟蒻水果粽子-綜合口味 8顆×2盒', spec: '冰粽甜點｜全素｜共16顆', price: 1544, origPrice: 1780, tag: '全素冰粽' },
+      { cat: 'gift', catName: '節慶禮盒・養生冰品甜食', name: '芋見幸福芋泥酥禮盒 12入×2盒', spec: '預購低溫｜共24入伴手禮', price: 1629, origPrice: 2619, tag: '超值62折' },
+      { cat: 'gift', catName: '節慶禮盒・養生冰品甜食', name: '紅豆麻糬酥禮盒 8入×2盒', spec: '預購低溫｜蛋奶素｜共16入', price: 1189, origPrice: 1919, tag: '年節熱銷禮' },
+      { cat: 'gift', catName: '節慶禮盒・養生冰品甜食', name: '醇濃抹茶生乳蛋糕捲 440g×1條', spec: '預購低溫｜午茶生乳捲', price: 899, origPrice: 959, tag: '最高折300' },
+      { cat: 'gift', catName: '節慶禮盒・養生冰品甜食', name: '中秋月餅禮盒-蒟蒻冰晶橘子 8入×2盒', spec: '預購低溫｜清爽冰晶月餅', price: 1294, origPrice: 1405, tag: '節慶禮盒' },
+      { cat: 'gift', catName: '節慶禮盒・養生冰品甜食', name: '繽紛蒟蒻水果粽子-檸檬口味 8顆×3盒', spec: '預購低溫｜全素｜共24顆團購組', price: 2338, origPrice: 2449, tag: '團購大組數' },
+    ];
+
+    // 2. 周邊 57 間同業店家完整資料庫（依報告表單 1~57 號完整收錄）
+    const competitorsData = [
+      { id: 1, name: '北投紅茶', pop: 12644, visits: 20884, rev: 91.6, price: 44 },
+      { id: 2, name: '全家便利商店', pop: 12070, visits: 18738, rev: 146.6, price: 78 },
+      { id: 3, name: '可不可熟成紅茶', pop: 13565, visits: 19310, rev: 150.8, price: 78 },
+      { id: 4, name: 'COMEBUY', pop: 5980, visits: 7368, rev: 59.3, price: 81 },
+      { id: 5, name: '7-ELEVEN', pop: 25773, visits: 47751, rev: 384.3, price: 81 },
+      { id: 6, name: '鶴茶樓', pop: 7449, visits: 9387, rev: 76.6, price: 82 },
+      { id: 7, name: '7-ELEVEN', pop: 14058, visits: 22697, rev: 191.4, price: 84 },
+      { id: 8, name: '拾汣茶屋', pop: 4549, visits: 5544, rev: 51.3, price: 93 },
+      { id: 9, name: '7-ELEVEN', pop: 13165, visits: 25343, rev: 237.5, price: 94 },
+      { id: 10, name: '都可COCO', pop: 9689, visits: 12591, rev: 118.4, price: 94 },
+      { id: 11, name: '萊爾富', pop: 6905, visits: 12467, rev: 121.8, price: 98 },
+      { id: 12, name: '全家便利商店', pop: 12560, visits: 24892, rev: 249.2, price: 100 },
+      { id: 13, name: 'UG飲料', pop: 11676, visits: 15868, rev: 168.0, price: 106 },
+      { id: 14, name: '全家便利商店', pop: 8138, visits: 17485, rev: 186.4, price: 107 },
+      { id: 15, name: 'FROG COMING青蛙來了', pop: 2657, visits: 3496, rev: 39.8, price: 114 },
+      { id: 16, name: '早安美芝城', pop: 3180, visits: 6115, rev: 86.2, price: 141 },
+      { id: 17, name: '老虎醬溫州大餛飩', pop: 3116, visits: 3884, rev: 60.1, price: 155 },
+      { id: 18, name: '達利早餐', pop: 4356, visits: 9504, rev: 157.0, price: 165 },
+      { id: 19, name: '義美', pop: 9727, visits: 13358, rev: 222.1, price: 166 },
+      { id: 20, name: '蛋白盒子健康低卡餐盒', pop: 4011, visits: 7995, rev: 149.5, price: 187 },
+      { id: 21, name: '雞肉本家', pop: 7036, visits: 9292, rev: 176.4, price: 190 },
+      { id: 22, name: '爭鮮', pop: 7614, visits: 9207, rev: 176.5, price: 192 },
+      { id: 23, name: '菜市仔POKÉ', pop: 4068, visits: 6475, rev: 159.4, price: 246 },
+      { id: 24, name: '三商巧福', pop: 3286, visits: 3885, rev: 99.0, price: 255 },
+      { id: 25, name: '三商鮮五丼', pop: 2302, visits: 2628, rev: 67.8, price: 258 },
+      { id: 26, name: '桔磨坊義式麵屋', pop: 2615, visits: 3325, rev: 88.7, price: 267 },
+      { id: 27, name: '淞品土雞專賣店', pop: 3712, visits: 4642, rev: 131.3, price: 283 },
+      { id: 28, name: '東引快刀手', pop: 10568, visits: 13443, rev: 395.1, price: 294 },
+      { id: 29, name: '12MINI快煮鍋', pop: 9520, visits: 11733, rev: 348.8, price: 297 },
+      { id: 30, name: '永夯麵坊', pop: 4948, visits: 6123, rev: 198.8, price: 325 },
+      { id: 31, name: '星島海南雞飯', pop: 2127, visits: 2462, rev: 81.2, price: 330 },
+      { id: 32, name: '好霖居麵食館', pop: 2666, visits: 2976, rev: 102.1, price: 343 },
+      { id: 33, name: '誠記河粉公司', pop: 5224, visits: 5997, rev: 210.1, price: 350 },
+      { id: 34, name: '麵屋和和', pop: 2310, visits: 2651, rev: 95.9, price: 361 },
+      { id: 35, name: 'SimpleBox簡盒子', pop: 4633, visits: 7030, rev: 262.0, price: 373 },
+      { id: 36, name: '雲鼎阿二麻辣食堂', pop: 3029, visits: 3372, rev: 126.8, price: 375 },
+      { id: 37, name: 'Farina Pizza法里娜披薩', pop: 1530, visits: 1679, rev: 69.1, price: 412 },
+      { id: 38, name: '福勝亭', pop: 3274, visits: 3553, rev: 148.9, price: 419 },
+      { id: 39, name: '通庵熟成咖哩', pop: 2874, visits: 3050, rev: 129.2, price: 424 },
+      { id: 40, name: '大師兄銷魂麵舖', pop: 2233, visits: 2338, rev: 110.8, price: 474 },
+      { id: 41, name: '金花子韓式料理', pop: 2460, visits: 2685, rev: 140.2, price: 522 },
+      { id: 42, name: 'KATSU鑫熟成豬排蓋飯', pop: 970, visits: 992, rev: 53.3, price: 537 },
+      { id: 43, name: 'RéeL法式餐酒館', pop: 813, visits: 886, rev: 58.6, price: 661 },
+      { id: 44, name: '美術系烤滿分燒肉', pop: 1752, visits: 1992, rev: 132.2, price: 664 },
+      { id: 45, name: '黃第大众化鐵板燒', pop: 1719, visits: 1857, rev: 144.2, price: 777 },
+      { id: 46, name: '大河牧場 漢堡排專売', pop: 1262, visits: 1299, rev: 118.3, price: 911 },
+      { id: 47, name: '燒肉政宗', pop: 919, visits: 925, rev: 92.4, price: 1001 },
+      { id: 48, name: '肉多多火鍋', pop: 1296, visits: 1335, rev: 154.9, price: 1159 },
+      { id: 49, name: '養鍋', pop: 1361, visits: 1398, rev: 177.0, price: 1266 },
+      { id: 50, name: '肉老大 頂級肉品涮涮鍋', pop: 1141, visits: 1246, rev: 160.2, price: 1285 },
+      { id: 51, name: '松竹專業火鍋', pop: 560, visits: 584, rev: 77.0, price: 1316 },
+      { id: 52, name: '丸山鍋物', pop: 833, visits: 899, rev: 127.4, price: 1411 },
+      { id: 53, name: '科立健生技', pop: 421, visits: 450, rev: 66.6, price: 1483 },
+      { id: 54, name: '串鯨居酒屋', pop: 313, visits: 322, rev: 54.6, price: 1693 },
+      { id: 55, name: '慧上癮 Hui Love it', pop: 3254, visits: 3621, rev: 724.7, price: 2002 },
+      { id: 56, name: '禾合食堂', pop: 709, visits: 739, rev: 151.0, price: 2046 },
+      { id: 57, name: '老行家', pop: 174, visits: 209, rev: 92.7, price: 4479 },
+    ];
+
+    // 3. 門市平面圖分區說明資料
+    const storeZoneDetails = {
+      gift: {
+        title: '節慶禮盒 ／ 促銷區（入口黃金端架）',
+        desc: '設置於主要入口正前方右側，作為進店第一視覺焦點。主推年節圍爐大菜禮盒、芋泥酥/紅豆麻糬酥伴手禮及當季促銷組合，精準攔截晚間下班與假日送禮客群。'
+      },
+      snack: {
+        title: '零食區（堅果・健康零食等）',
+        desc: '位於右側壁面中前段，陳列無調味堅果、果乾與健康休閒零嘴，鎖定 58% 女性客群與辦公室下午茶採買需求，具備高毛利與衝動型購買特性。'
+      },
+      konjac: {
+        title: '低卡蒟蒻區（蒟蒻麵・蒟蒻零食）',
+        desc: '位於右側壁面深處，主推燕麥拉麵、板條寬麵、涼麵與低卡蒟蒻米。與周邊「蛋白盒子」、「SimpleBox簡盒子」形成健康飲控聚落，主攻上班族午餐與無負擔宵夜。'
+      },
+      island: {
+        title: '中央商品展示島櫃（精選・人氣商品）',
+        desc: '店內視覺核心，陳列 PChome 24h 排行榜 Top 明星商品（如巴斯克蛋糕、生乳捲、季節冰粽），採低視線高度設計，保持全店通透感並自然分流左右走道人潮。'
+      },
+      tasting: {
+        title: '試吃 ／ 諮詢區（體驗轉換核心）',
+        desc: '設於店內後方中央，提供加熱素食年菜（如麻油猴頭菇、糖醋魚）與蒟蒻麵試吃體驗，並由門市人員提供全素/蛋奶素成分說明與大宗預購諮詢，大幅提高客單價。'
+      },
+      food: {
+        title: '食品區（乾貨・常溫食品）',
+        desc: '位於左側壁面上段，陳列養生穀物、醬料罐頭、常溫湯品與烹飪乾貨，滿足在地 52% 熟齡家庭的日常自煮與初一十五茹素採買需求。'
+      },
+      soy: {
+        title: '大豆製品區（豆腐・豆干・豆漿）',
+        desc: '位於左側壁面下段（近收銀台），配置低溫冷藏展示櫃，陳列非基改豆腐、豆干、豆漿與冷凍素食水餃，作為高回購率的日常生鮮帶路雞商品。'
+      },
+      cashier: {
+        title: '收銀 ／ 服務櫃台（結帳與 OMO 取貨）',
+        desc: '配置於出口左側，整合 POS 快速結帳、會員集點、低溫保冷袋加購及「PChome 線上預購門市自取」核銷功能，動線順暢不回堵。'
+      },
+      storage: {
+        title: '備貨 ／ 收納區（後場倉儲理貨）',
+        desc: '位於店鋪後方，配備大型冷凍/冷藏儲藏櫃與常溫貨架，並透過專用補貨走道直通左右商品區，尖峰時段補貨完全不影響顧客動線。'
+      },
+      room: {
+        title: '獨立隔間（依現場用途彈性規劃）',
+        desc: '位於右後方獨立空間，可依實際店面結構規劃為行政辦公室、員工休息室或冷凍設備散熱機房，維持賣場整潔與低噪音購物環境。'
+      }
+    };
+
+    // 全域狀態
+    let viewMode = 'all'; // 'all' | 'focus'
+    let activeModuleId = 'mod-1';
+    let timeChartInstance = null;
+    let flowCustomerVisible = true;
+    let flowStaffVisible = true;
+
+    // 檢視模式切換（日系昭和焦糖暖色樣式）
+    function setViewMode(mode) {
+      viewMode = mode;
+      const btnAll = document.getElementById('btn-mode-all');
+      const btnFocus = document.getElementById('btn-mode-focus');
+      const modules = document.querySelectorAll('.report-module');
+
+      if (mode === 'all') {
+        btnAll.className = 'px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-brand-caramel text-brand-cream transition cursor-pointer';
+        btnFocus.className = 'px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg text-brand-muted hover:text-brand-cocoa transition cursor-pointer';
+        modules.forEach(m => m.classList.remove('hidden'));
+      } else {
+        btnFocus.className = 'px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-brand-caramel text-brand-cream transition cursor-pointer';
+        btnAll.className = 'px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg text-brand-muted hover:text-brand-cocoa transition cursor-pointer';
+        modules.forEach(m => {
+          if (m.id === activeModuleId) {
+            m.classList.remove('hidden');
+          } else {
+            m.classList.add('hidden');
+          }
+        });
+      }
+    }
+
+    // 導覽至指定模組
+    function navigateToModule(modId) {
+      activeModuleId = modId;
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        if (btn.dataset.nav === modId) {
+          btn.className = 'nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-brand-caramelLight text-brand-cocoa border border-brand-caramel/35 transition cursor-pointer';
+        } else {
+          btn.className = 'nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-brand-muted hover:bg-brand-card hover:text-brand-cocoa transition cursor-pointer';
+        }
+      });
+
+      if (viewMode === 'focus') {
+        setViewMode('focus');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const el = document.getElementById(modId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // 渲染商品卡片
+    function filterProducts(category) {
+      document.querySelectorAll('.prod-tab').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.className = 'prod-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-caramel text-brand-cream cursor-pointer';
+        } else {
+          btn.className = 'prod-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-cream text-brand-muted hover:text-brand-cocoa cursor-pointer';
+        }
+      });
+
+      const filtered = category === 'all' ? productsData : productsData.filter(p => p.cat === category);
+      const grid = document.getElementById('product-cards-grid');
+      grid.innerHTML = filtered.map(item => `
+        <div class="p-4 rounded-xl bg-brand-cream/85 border border-brand-caramel/20 hover:border-brand-brick/45 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-semibold text-brand-cocoa bg-brand-caramelLight px-2 py-0.5 rounded">${item.catName}</span>
+              <span class="text-[11px] font-bold text-brand-brick bg-brand-yolkLight px-2 py-0.5 rounded border border-brand-yolk/60">${item.tag}</span>
+            </div>
+            <h4 class="font-bold text-sm text-brand-cocoa leading-snug">${item.name}</h4>
+            <p class="text-xs text-brand-muted mt-1">${item.spec}</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-brand-caramel/15 flex items-baseline justify-between">
+            <div>
+              <span class="text-base font-extrabold text-brand-brick">$${item.price.toLocaleString()}</span>
+              <span class="text-xs text-brand-muted line-through ml-1.5">$${item.origPrice.toLocaleString()}</span>
+            </div>
+            <span class="text-[11px] font-semibold text-brand-caramelDark">折價後實售</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 渲染 57 間周邊店家表格
+    function renderCompetitorsTable() {
+      const keyword = document.getElementById('competitor-search').value.trim().toLowerCase();
+      const tier = document.getElementById('competitor-tier').value;
+      const sortBy = document.getElementById('competitor-sort').value;
+
+      let list = competitorsData.filter(c => {
+        const matchKeyword = c.name.toLowerCase().includes(keyword);
+        let matchTier = true;
+        if (tier === 'low') matchTier = c.price <= 150;
+        else if (tier === 'mid') matchTier = c.price > 150 && c.price <= 400;
+        else if (tier === 'high') matchTier = c.price > 400;
+        return matchKeyword && matchTier;
+      });
+
+      list.sort((a, b) => {
+        if (sortBy === 'id-asc') return a.id - b.id;
+        if (sortBy === 'rev-desc') return b.rev - a.rev;
+        if (sortBy === 'price-desc') return b.price - a.price;
+        if (sortBy === 'price-asc') return a.price - b.price;
+        if (sortBy === 'visits-desc') return b.visits - a.visits;
+        return 0;
+      });
+
+      const tbody = document.getElementById('competitors-tbody');
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-brand-muted">查無符合條件的店家，請嘗試其他關鍵字</td></tr>`;
+      } else {
+        tbody.innerHTML = list.map(c => {
+          const isHealthHighlight = ['義美', '蛋白盒子健康低卡餐盒', 'SimpleBox簡盒子', '科立健生技', '老行家'].includes(c.name);
+          return `
+            <tr class="hover:bg-brand-yolkLight/55 transition ${isHealthHighlight ? 'bg-brand-yolkLight/35' : ''}">
+              <td class="py-2.5 px-3 font-semibold text-brand-muted">${c.id}</td>
+              <td class="py-2.5 px-3 font-bold text-brand-cocoa">
+                ${c.name}
+                ${isHealthHighlight ? '<span class="ml-1.5 px-1.5 py-0.5 text-[10px] rounded bg-brand-brickLight text-brand-brick font-semibold border border-brand-brick/20">健康/食品關聯</span>' : ''}
+              </td>
+              <td class="py-2.5 px-3 text-right text-brand-muted">${c.pop.toLocaleString()} 人</td>
+              <td class="py-2.5 px-3 text-right text-brand-muted">${c.visits.toLocaleString()} 次</td>
+              <td class="py-2.5 px-3 text-right font-bold text-brand-brick">${c.rev.toFixed(1)} 萬元</td>
+              <td class="py-2.5 px-3 text-right font-semibold text-brand-cocoa">$${c.price.toLocaleString()}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+      document.getElementById('competitor-count-label').textContent = `目前顯示 ${list.length} / 57 筆店家資料`;
+    }
+
+    // 坪數與租金試算
+    function calculateRent() {
+      const sqm = parseInt(document.getElementById('calc-sqm-slider').value, 10);
+      document.getElementById('calc-sqm-display').textContent = `${sqm} 坪`;
+
+      const medianRent = sqm * 1303;
+      const avgRent = sqm * 1860;
+      const targetRevMedian = (medianRent * 10) / 10000;
+      const targetRevAvg = (avgRent * 10) / 10000;
+      const pctOfAreaAvg = Math.round((targetRevMedian / 152) * 100);
+
+      document.getElementById('calc-rent-median').innerHTML = `$${medianRent.toLocaleString()} <span class="text-xs font-normal text-brand-muted">/月</span>`;
+      document.getElementById('calc-rev-median').textContent = `$${targetRevMedian.toFixed(1)} 萬`;
+      document.getElementById('calc-rent-avg').innerHTML = `$${avgRent.toLocaleString()} <span class="text-xs font-normal text-brand-muted">/月</span>`;
+      document.getElementById('calc-rev-avg').textContent = `$${targetRevAvg.toFixed(1)} 萬`;
+      document.getElementById('calc-benchmark').textContent = `僅需達標 ${pctOfAreaAvg}%`;
+    }
+
+    // 門市平面圖點擊互動
+    function selectStoreZone(zoneKey) {
+      const info = storeZoneDetails[zoneKey];
+      if (!info) return;
+      document.getElementById('zone-title').textContent = info.title;
+      document.getElementById('zone-desc').textContent = info.desc;
+    }
+
+    // 切換顧客/店員動線顯示
+    function toggleFlow(type) {
+      if (type === 'customer') {
+        flowCustomerVisible = !flowCustomerVisible;
+        document.getElementById('svg-flow-customer').style.display = flowCustomerVisible ? 'block' : 'none';
+        document.getElementById('btn-flow-customer').style.opacity = flowCustomerVisible ? '1' : '0.45';
+      } else {
+        flowStaffVisible = !flowStaffVisible;
+        document.getElementById('svg-flow-staff').style.display = flowStaffVisible ? 'block' : 'none';
+        document.getElementById('btn-flow-staff').style.opacity = flowStaffVisible ? '1' : '0.45';
+      }
+    }
+
+    // 切換來客時段圖表模式
+    // 切換來客時段圖表模式（焦糖棕 & 蛋黃暖橘 & 暗磚紅）
+    function updateTimeChart(mode) {
+      document.querySelectorAll('.time-tab').forEach(btn => {
+        if (btn.dataset.time === mode) {
+          btn.className = 'time-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-caramel text-brand-cream cursor-pointer';
+        } else {
+          btn.className = 'time-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-brand-muted hover:text-brand-cocoa cursor-pointer';
+        }
+      });
+
+      const dataAll = [9.2, 29.1, 11.4, 47.0, 3.4];
+      const dataWeekday = [9.3, 27.1, 10.9, 49.4, 3.4];
+      const dataWeekend = [9.0, 33.0, 12.4, 42.3, 3.4];
+
+      if (!timeChartInstance) return;
+
+      if (mode === 'compare') {
+        timeChartInstance.data.datasets = [
+          {
+            label: '平日來客比例 (%)',
+            data: dataWeekday,
+            backgroundColor: '#B87A4B',
+            borderRadius: 6,
+          },
+          {
+            label: '假日來客比例 (%)',
+            data: dataWeekend,
+            backgroundColor: '#A84A3E',
+            borderRadius: 6,
+          }
+        ];
+      } else {
+        let datasetLabel = '不分平假日來客比例 (%)';
+        let datasetValues = dataAll;
+        let barColors = ['#E5A95C', '#B87A4B', '#E5A95C', '#A84A3E', '#D7C4B0'];
+
+        if (mode === 'weekday') {
+          datasetLabel = '平日來客比例 (%)';
+          datasetValues = dataWeekday;
+        } else if (mode === 'weekend') {
+          datasetLabel = '假日來客比例 (%)';
+          datasetValues = dataWeekend;
+        }
+
+        timeChartInstance.data.datasets = [{
+          label: datasetLabel,
+          data: datasetValues,
+          backgroundColor: barColors,
+          borderRadius: 8,
+          maxBarThickness: 56
+        }];
+      }
+      timeChartInstance.update();
+    }
+
+    // 初始化所有 Chart.js 圖表（全面套用日系昭和洋食暖色票）
+    function initCharts() {
+      Chart.defaults.font.family = '"Inter", "Noto Sans TC", sans-serif';
+      Chart.defaults.color = '#6E584B';
+
+      // 1. PChome 24h 分類商品數量分布
+      new Chart(document.getElementById('chartPchomeCategories'), {
+        type: 'bar',
+        data: {
+          labels: ['熟食/小吃', '蛋糕甜點', '米/食材', '水果/蔬菜', '罐頭/醬料', '南紡食品', '冷凍食品', '線材', '進口飲料', '零食/餅乾'],
+          datasets: [{
+            label: '上架商品數 (項)',
+            data: [333, 144, 39, 19, 19, 11, 6, 4, 2, 1],
+            backgroundColor: [
+              '#A84A3E', '#B87A4B', '#E5A95C', '#C99366', '#C99366',
+              '#D8B28E', '#D8B28E', '#E3D4C3', '#E3D4C3', '#E3D4C3'
+            ],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => ` ${ctx.parsed.x} 項 (${((ctx.parsed.x / 578) * 100).toFixed(1)}%)`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { color: '#EFE5D3' } },
+            y: { grid: { display: false }, ticks: { font: { weight: '600', size: 11 }, color: '#3E2D23' } }
+          }
+        }
+      });
+
+      // 2. 周遭通路類型分布甜甜圈圖
+      new Chart(document.getElementById('chartChannelMix'), {
+        type: 'doughnut',
+        data: {
+          labels: ['餐飲 (55%)', '綜合零售/實體 (22%)', '食品零售 (10%)', '生活服務 (6%)', '流行時尚 (6%)', '交通工具 (1%)'],
+          datasets: [{
+            data: [55, 22, 10, 6, 6, 1],
+            backgroundColor: ['#A84A3E', '#B87A4B', '#E5A95C', '#7A543E', '#C99B72', '#E2D2BE'],
+            borderWidth: 2,
+            borderColor: '#FFFDF8'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '58%',
+          plugins: {
+            legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 }, color: '#3E2D23' } }
+          }
+        }
+      });
+
+      // 3. 消費年齡佔比（東方線上 29萬人）
+      new Chart(document.getElementById('chartConsumerAge'), {
+        type: 'doughnut',
+        data: {
+          labels: ['30-39歲 (26%)', '40-49歲 (22%)', '20-29歲 (20%)', '19歲以下 (18%)', '50歲以上 (14%)'],
+          datasets: [{
+            data: [26, 22, 20, 18, 14],
+            backgroundColor: ['#A84A3E', '#B87A4B', '#E5A95C', '#C99366', '#E2CEB5'],
+            borderWidth: 2,
+            borderColor: '#FFFDF8'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '55%',
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 }, color: '#3E2D23' } }
+          }
+        }
+      });
+
+      // 4. 戶籍人口年齡比（政府統計 1.2萬人）
+      new Chart(document.getElementById('chartResidentAge'), {
+        type: 'doughnut',
+        data: {
+          labels: ['50歲以上 (52%)', '40-49歲 (14%)', '30-39歲 (12%)', '19歲以下 (12%)', '20-29歲 (10%)'],
+          datasets: [{
+            data: [52, 14, 12, 12, 10],
+            backgroundColor: ['#E5A95C', '#A84A3E', '#B87A4B', '#C99B72', '#E2D2BE'],
+            borderWidth: 2,
+            borderColor: '#FFFDF8'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '55%',
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 }, color: '#3E2D23' } }
+          }
+        }
+      });
+
+      // 5. 來客時段分布圖
+      timeChartInstance = new Chart(document.getElementById('chartVisitorTime'), {
+        type: 'bar',
+        data: {
+          labels: ['06:00–10:00 (早通勤)', '11:00–14:00 (午間尖峰)', '15:00–16:00 (下午茶)', '17:00–22:00 (晚間主尖峰)', '23:00–05:00 (深夜)'],
+          datasets: [{
+            label: '不分平假日來客比例 (%)',
+            data: [9.2, 29.1, 11.4, 47.0, 3.4],
+            backgroundColor: ['#E5A95C', '#B87A4B', '#E5A95C', '#A84A3E', '#D7C4B0'],
+            borderRadius: 8,
+            maxBarThickness: 56
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: true, position: 'top', labels: { color: '#3E2D23' } },
+            tooltip: {
+              callbacks: {
+                label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y}%`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 55,
+              ticks: { callback: val => val + '%' },
+              grid: { color: '#EFE5D3' }
+            },
+            x: { grid: { display: false }, ticks: { color: '#3E2D23' } }
+          }
+        }
+      });
+
+      // 6. 租金趨勢折線圖 (25Q4 ~ 26Q3)
+      new Chart(document.getElementById('chartRentTrend'), {
+        type: 'line',
+        data: {
+          labels: ['25Q4', '26Q1', '26Q2', '26Q3'],
+          datasets: [
+            {
+              label: '最高租金 (元/坪)',
+              data: [1900, 2000, 6600, 5564],
+              borderColor: '#3E2D23',
+              backgroundColor: '#3E2D23',
+              tension: 0.25,
+              borderWidth: 2.5
+            },
+            {
+              label: '區域平均承租租金 (元/坪)',
+              data: [1150, 1250, 1700, 1860],
+              borderColor: '#B87A4B',
+              backgroundColor: '#B87A4B',
+              tension: 0.25,
+              borderWidth: 3
+            },
+            {
+              label: '中位數租金 (元/坪)',
+              data: [1120, 1200, 1280, 1303],
+              borderColor: '#E5A95C',
+              backgroundColor: '#E5A95C',
+              tension: 0.25,
+              borderWidth: 2.5
+            },
+            {
+              label: '最低租金 (元/坪)',
+              data: [500, 650, 600, 532],
+              borderColor: '#A84A3E',
+              backgroundColor: '#A84A3E',
+              tension: 0.25,
+              borderWidth: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 }, color: '#3E2D23' } }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 8000,
+              grid: { color: '#EFE5D3' }
+            },
+            x: { grid: { display: false }, ticks: { color: '#3E2D23' } }
+          }
+        }
+      });
+    }
+
+    // 頁面載入完成初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      filterProducts('all');
+      renderCompetitorsTable();
+      calculateRent();
+      initCharts();
+      renderTeamMembers();
+    });
+
+    // 4. 研究團隊成員資料（學號依序排列，中文名稱與分工）
+    const defaultTeamMembers = [
+      { idx: '01', studentId: '71513525', name: '洪嘉玲', role: '製作簡報、GooSpots 商圈大數據整合、整合成網頁板' },
+      { idx: '02', studentId: '71513512', name: '林語庭', role: '選品' },
+      { idx: '03', studentId: '71513516', name: '陳晏涵', role: '選品' },
+      { idx: '04', studentId: '71513530', name: '詹嘉幸', role: '選品' },
+      { idx: '05', studentId: '71513539', name: '簡莉淳', role: '永安商圈有機商店查詢、選址' },
+      { idx: '06', studentId: '71513555', name: '江雅惠', role: '提供產品圖片、整理產品頁PPT、提供店面動態' }
+    ];
+
+    const TEAM_STORAGE_KEY = 'lohas_ezhan_team_members_v1';
+
+    function getTeamMembersData() {
+      try {
+        const saved = localStorage.getItem(TEAM_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length === defaultTeamMembers.length) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        // 忽略無痕模式或儲存限制錯誤
+      }
+      return defaultTeamMembers.map(item => ({ ...item }));
+    }
+
+    function renderTeamMembers() {
+      const members = getTeamMembersData();
+      const tbody = document.getElementById('team-members-tbody');
+      if (!tbody) return;
+
+      tbody.innerHTML = members.map((member, index) => `
+        <tr class="hover:bg-brand-yolkLight/45 transition">
+          <td class="py-3.5 px-4 text-center font-bold text-brand-brick">${member.idx}</td>
+          <td class="py-3.5 px-4 font-mono font-extrabold text-sm sm:text-base text-brand-cocoa tracking-wide">
+            ${member.studentId}
+          </td>
+          <td class="py-3 px-4">
+            <input
+              type="text"
+              value="${member.name.replace(/"/g, '&quot;')}"
+              placeholder="請輸入中文姓名..."
+              aria-label="學號 ${member.studentId} 中文名稱"
+              oninput="updateTeamMember(${index}, 'name', this.value)"
+              class="w-full px-3 py-1.5 text-xs sm:text-sm font-semibold text-brand-cocoa bg-brand-cream/80 border border-dashed border-brand-caramel/50 rounded-lg focus:outline-none focus:border-solid focus:border-brand-brick focus:bg-brand-card placeholder:text-brand-muted/50 placeholder:font-normal transition"
+            />
+          </td>
+          <td class="py-3 px-4">
+            <input
+              type="text"
+              value="${member.role.replace(/"/g, '&quot;')}"
+              placeholder="選填負責項目（如：商圈人流調查、商品分析、空間配置...）"
+              aria-label="學號 ${member.studentId} 調查分工"
+              oninput="updateTeamMember(${index}, 'role', this.value)"
+              class="w-full px-3 py-1.5 text-xs sm:text-sm text-brand-cocoa bg-brand-cream/60 border border-brand-caramel/25 rounded-lg focus:outline-none focus:border-brand-brick focus:bg-brand-card placeholder:text-brand-muted/45 transition"
+            />
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateTeamMember(index, field, value) {
+      const members = getTeamMembersData();
+      if (!members[index]) return;
+      members[index][field] = value;
+      try {
+        localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(members));
+        const statusEl = document.getElementById('team-save-status');
+        if (statusEl) {
+          statusEl.textContent = '已自動暫存變更 ✓';
+          statusEl.className = 'text-xs font-semibold text-brand-brick bg-brand-yolkLight px-3 py-1.5 rounded-xl border border-brand-yolk';
+        }
+      } catch (e) {
+        // 忽略儲存錯誤
+      }
+    }
+
+    function resetTeamInputs() {
+      try {
+        localStorage.removeItem(TEAM_STORAGE_KEY);
+      } catch (e) {
+        // 忽略清除錯誤
+      }
+      renderTeamMembers();
+      const statusEl = document.getElementById('team-save-status');
+      if (statusEl) {
+        statusEl.textContent = '已恢復空白欄位';
+        statusEl.className = 'text-xs text-brand-muted bg-brand-card px-3 py-1.5 rounded-xl border border-brand-caramel/25';
+      }
+    }
+  </script>
+</body>
+</html>
