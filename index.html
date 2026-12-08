@@ -1129,7 +1129,7 @@
         </div>
       </div>
 
-      <!-- 新增：門市外觀與內部陳列視覺模擬展示區 -->
+      <!-- 門市外觀與內部陳列視覺模擬展示區 -->
       <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -1143,7 +1143,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- 圖片 1：內部陳列模擬圖 -->
           <figure class="rounded-2xl overflow-hidden bg-brand-cream border border-brand-caramel/25 flex flex-col justify-between">
             <div class="relative group cursor-pointer overflow-hidden bg-[#EFE5D3]" onclick="openLightbox('./images/store-interior.jpg', '樂活e棧・栗園門市 內部陳列模擬')">
               <img
@@ -1166,7 +1165,6 @@
             </figcaption>
           </figure>
 
-          <!-- 圖片 2：門市外觀街景模擬圖 -->
           <figure class="rounded-2xl overflow-hidden bg-brand-cream border border-brand-caramel/25 flex flex-col justify-between">
             <div class="relative group cursor-pointer overflow-hidden bg-[#EFE5D3]" onclick="openLightbox('./images/store-exterior.jpg', '樂活e棧・栗園門市 街景外觀模擬')">
               <img
@@ -1219,7 +1217,7 @@
       </div>
     </section>
 
-    <!-- 模組七：研究團隊 / 小組成員名單 -->
+    <!-- 模組七：研究團隊 / 小組成員名單（純文字靜態顯示） -->
     <section id="mod-7" class="report-module scroll-mt-32 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-brand-caramel/25 pb-4">
         <div>
@@ -1247,7 +1245,7 @@
               <tr class="bg-brand-caramel text-brand-cream">
                 <th class="py-3 px-4 font-semibold w-20 text-center">項次</th>
                 <th class="py-3 px-4 font-semibold w-40">學號</th>
-                <th class="py-3 px-4 font-semibold w-56">中文名稱</th>
+                <th class="py-3 px-4 font-semibold w-44">中文名稱</th>
                 <th class="py-3 px-4 font-semibold">調查分工與負責項目</th>
               </tr>
             </thead>
@@ -1865,73 +1863,34 @@
       renderTeamMembers();
     });
 
-    // 4. 研究團隊成員資料
-    const defaultTeamMembers = [
+    // 4. 研究團隊成員資料（靜態純文字呈現）
+    const teamMembersData = [
       { idx: '01', studentId: '71513525', name: '洪嘉玲', role: '製作簡報、GooSpots 商圈大數據整合、整合成網頁板' },
       { idx: '02', studentId: '71513512', name: '林語庭', role: '選品' },
       { idx: '03', studentId: '71513516', name: '陳晏涵', role: '選品' },
-      { idx: '04', studentId: '71513530', name: '詹嘉幸', role: '提供產品圖片、參與選點討論' },
+      { idx: '04', studentId: '71513530', name: '詹嘉幸', role: '選品' },
       { idx: '05', studentId: '71513539', name: '簡莉淳', role: '永安商圈有機商店查詢、選址' },
-      { idx: '06', studentId: '71513555', name: '江雅惠', role: '提供產品圖片、整理產品頁PPT、提供店面陳設平面模擬' }
+      { idx: '06', studentId: '71513555', name: '江雅惠', role: '提供產品圖片、整理產品頁PPT、提供店面動態' }
     ];
 
-    const TEAM_STORAGE_KEY = 'lohas_ezhan_team_members_v1';
-
-    function getTeamMembersData() {
-      try {
-        const saved = localStorage.getItem(TEAM_STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length === defaultTeamMembers.length) {
-            return parsed;
-          }
-        }
-      } catch (e) {}
-      return defaultTeamMembers.map(item => ({ ...item }));
-    }
-
     function renderTeamMembers() {
-      const members = getTeamMembersData();
       const tbody = document.getElementById('team-members-tbody');
       if (!tbody) return;
 
-      tbody.innerHTML = members.map((member, index) => `
+      tbody.innerHTML = teamMembersData.map(member => `
         <tr class="hover:bg-brand-yolkLight/45 transition">
           <td class="py-3.5 px-4 text-center font-bold text-brand-brick">${member.idx}</td>
           <td class="py-3.5 px-4 font-mono font-extrabold text-sm sm:text-base text-brand-cocoa tracking-wide">
             ${member.studentId}
           </td>
-          <td class="py-3 px-4">
-            <input
-              type="text"
-              value="${member.name.replace(/"/g, '&quot;')}"
-              placeholder="請輸入中文姓名..."
-              aria-label="學號 ${member.studentId} 中文名稱"
-              oninput="updateTeamMember(${index}, 'name', this.value)"
-              class="w-full px-3 py-1.5 text-xs sm:text-sm font-semibold text-brand-cocoa bg-brand-cream/80 border border-dashed border-brand-caramel/50 rounded-lg focus:outline-none focus:border-solid focus:border-brand-brick focus:bg-brand-card placeholder:text-brand-muted/50 placeholder:font-normal transition"
-            />
+          <td class="py-3.5 px-4 font-bold text-brand-cocoa">
+            ${member.name}
           </td>
-          <td class="py-3 px-4">
-            <input
-              type="text"
-              value="${member.role.replace(/"/g, '&quot;')}"
-              placeholder="選填負責項目..."
-              aria-label="學號 ${member.studentId} 調查分工"
-              oninput="updateTeamMember(${index}, 'role', this.value)"
-              class="w-full px-3 py-1.5 text-xs sm:text-sm text-brand-cocoa bg-brand-cream/60 border border-brand-caramel/25 rounded-lg focus:outline-none focus:border-brand-brick focus:bg-brand-card placeholder:text-brand-muted/45 transition"
-            />
+          <td class="py-3.5 px-4 text-brand-muted">
+            ${member.role}
           </td>
         </tr>
       `).join('');
-    }
-
-    function updateTeamMember(index, field, value) {
-      const members = getTeamMembersData();
-      if (!members[index]) return;
-      members[index][field] = value;
-      try {
-        localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(members));
-      } catch (e) {}
     }
   </script>
 </body>
