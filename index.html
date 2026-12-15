@@ -1072,278 +1072,245 @@
       </div>
     </section>
 
-<!-- 將以下區塊替換原本的 <section id="mod-6" ...>...</section> -->
-<section id="mod-6" class="report-module scroll-mt-32 space-y-6">
-  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-brand-caramel/25 pb-4">
-    <div>
-      <span class="text-xs font-bold uppercase tracking-wider text-brand-cream bg-brand-brick px-2.5 py-1 rounded-md">MODULE 06</span>
-      <h2 class="text-xl sm:text-2xl font-extrabold text-brand-cocoa mt-2">樂活e棧（栗園）實體門市空間規劃與營運策略</h2>
-      <p class="text-sm text-brand-muted mt-1">支援「設計版本一（25坪雙動線配置＋街景模擬）」與「設計版本二（30坪昭和洋食 3D 配置＋實景陳列）」雙方案切換。</p>
-    </div>
-
-    <!-- 設計版本切換器 -->
-    <div class="flex items-center gap-1.5 bg-brand-card p-1.5 rounded-xl border border-brand-caramel/30 card-shadow shrink-0">
-      <button id="btn-v1" onclick="switchDesignVersion('v1')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-brick text-brand-cream transition cursor-pointer">
-        設計版本一（25坪動線版）
-      </button>
-      <button id="btn-v2" onclick="switchDesignVersion('v2')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-brand-muted hover:text-brand-cocoa transition cursor-pointer">
-        設計版本二（30坪昭和洋食版）
-      </button>
-    </div>
-  </div>
-
-  <!-- 設計版本一：原本 06 規劃 -->
-  <div id="design-v1" class="space-y-6">
-    <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-5">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div>
-          <span class="text-xs font-bold text-brand-brick bg-brand-yolkLight px-2.5 py-0.5 rounded border border-brand-yolk/60">版本一</span>
-          <h3 class="font-bold text-base sm:text-lg text-brand-cocoa mt-1">01 設備配置圖與雙向動線規劃（樂活e棧 栗園門市）</h3>
-          <p class="text-xs text-brand-muted mt-0.5">點擊分區區塊可檢視陳列商品與營運功能說明，支援切換顯示顧客/補貨動線</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <button onclick="toggleFlow('customer')" id="btn-flow-customer" class="px-3 py-1.5 rounded-lg bg-brand-brick text-brand-cream font-semibold flex items-center gap-1.5 cursor-pointer">
-            <span class="w-2.5 h-2.5 rounded-full bg-brand-yolk inline-block"></span> 顧客參觀選購動線
-          </button>
-          <button onclick="toggleFlow('staff')" id="btn-flow-staff" class="px-3 py-1.5 rounded-lg bg-brand-caramel text-brand-cream font-semibold flex items-center gap-1.5 cursor-pointer">
-            <span class="w-2.5 h-2.5 rounded-full bg-brand-cream inline-block"></span> 店員補貨／備貨動線
-          </button>
-        </div>
+    <!-- 模組六：樂活e棧（栗園）實體門市空間規劃與營運策略建議 -->
+    <section id="mod-6" class="report-module scroll-mt-32 space-y-6">
+      <div class="border-b border-brand-caramel/25 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-cream bg-brand-brick px-2.5 py-1 rounded-md">MODULE 06</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-cocoa mt-2">樂活e棧（栗園）實體門市空間規劃與營運策略</h2>
+        <p class="text-sm text-brand-muted mt-1">依據「01 設備配置圖」建構顧客參觀選購與店員補貨分離雙動線，並結合街景與室內陳列模擬、商圈數據提出落地營運建議。</p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-8 bg-[#F3E8D4] rounded-2xl p-3 sm:p-4 border border-brand-caramel/30 overflow-x-auto">
-          <svg viewBox="0 0 820 540" class="w-full h-auto min-w-[620px] select-none" role="img" aria-label="樂活e棧栗園門市設備配置與動線圖">
-            <rect x="20" y="20" width="780" height="470" rx="18" fill="#FFFDF8" stroke="#3E2D23" stroke-width="4" />
-            <g onclick="selectStoreZone('storage')" class="cursor-pointer group">
-              <rect x="40" y="36" width="440" height="82" rx="10" fill="#F4E5D0" stroke="#B87A4B" stroke-width="1.5" />
-              <text x="260" y="72" text-anchor="middle" fill="#3E2D23" font-size="15" font-weight="800">備貨 ／ 收納區（後場冷鏈與常溫倉儲）</text>
-              <text x="260" y="94" text-anchor="middle" fill="#6E584B" font-size="11">高效率理貨、冷凍庫存與包材收納</text>
-            </g>
-            <g onclick="selectStoreZone('room')" class="cursor-pointer group">
-              <rect x="500" y="36" width="280" height="125" rx="10" fill="#FAF3E3" stroke="#8C7365" stroke-width="1.5" stroke-dasharray="4 3" />
-              <text x="640" y="92" text-anchor="middle" fill="#3E2D23" font-size="15" font-weight="800">獨立隔間</text>
-              <text x="640" y="114" text-anchor="middle" fill="#6E584B" font-size="12">（依現場用途：行政辦公／冷凍設備機房）</text>
-            </g>
-            <g onclick="selectStoreZone('tasting')" class="cursor-pointer group">
-              <rect x="195" y="135" width="180" height="72" rx="12" fill="#FBF0D9" stroke="#E5A95C" stroke-width="2" />
-              <text x="285" y="168" text-anchor="middle" fill="#A84A3E" font-size="14" font-weight="800">試吃 ／ 諮詢區</text>
-              <text x="285" y="188" text-anchor="middle" fill="#6E584B" font-size="11">年菜體驗・營養飲控諮詢</text>
-            </g>
-            <g onclick="selectStoreZone('food')" class="cursor-pointer group">
-              <rect x="40" y="135" width="125" height="105" rx="10" fill="#F4E5D0" stroke="#B87A4B" stroke-width="1.5" />
-              <text x="102" y="182" text-anchor="middle" fill="#3E2D23" font-size="14" font-weight="800">食品區</text>
-              <text x="102" y="202" text-anchor="middle" fill="#6E584B" font-size="11">乾貨・常溫食品</text>
-            </g>
-            <g onclick="selectStoreZone('soy')" class="cursor-pointer group">
-              <rect x="40" y="255" width="125" height="105" rx="10" fill="#F9EBE3" stroke="#C47D5B" stroke-width="1.5" />
-              <text x="102" y="302" text-anchor="middle" fill="#A84A3E" font-size="14" font-weight="800">大豆製品區</text>
-              <text x="102" y="322" text-anchor="middle" fill="#6E584B" font-size="11">豆腐・豆干・豆漿</text>
-            </g>
-            <g onclick="selectStoreZone('island')" class="cursor-pointer group">
-              <rect x="235" y="232" width="240" height="110" rx="14" fill="#B87A4B" stroke="#3E2D23" stroke-width="2" />
-              <text x="355" y="282" text-anchor="middle" fill="#FAF3E3" font-size="16" font-weight="800">商品展示島櫃</text>
-              <text x="355" y="305" text-anchor="middle" fill="#FBF0D9" font-size="12">（精選・人氣商品・當季主推）</text>
-            </g>
-            <g onclick="selectStoreZone('konjac')" class="cursor-pointer group">
-              <rect x="645" y="180" width="135" height="105" rx="10" fill="#F4E5D0" stroke="#B87A4B" stroke-width="1.5" />
-              <text x="712" y="228" text-anchor="middle" fill="#3E2D23" font-size="14" font-weight="800">低卡蒟蒻區</text>
-              <text x="712" y="248" text-anchor="middle" fill="#6E584B" font-size="11">蒟蒻麵・蒟蒻零食</text>
-            </g>
-            <g onclick="selectStoreZone('snack')" class="cursor-pointer group">
-              <rect x="645" y="300" width="135" height="115" rx="10" fill="#FBF0D9" stroke="#E5A95C" stroke-width="1.5" />
-              <text x="712" y="352" text-anchor="middle" fill="#3E2D23" font-size="14" font-weight="800">零食區</text>
-              <text x="712" y="372" text-anchor="middle" fill="#6E584B" font-size="11">堅果・健康零食等</text>
-            </g>
-            <g onclick="selectStoreZone('cashier')" class="cursor-pointer group">
-              <rect x="40" y="382" width="190" height="85" rx="12" fill="#3E2D23" stroke="#241913" stroke-width="2" />
-              <text x="135" y="420" text-anchor="middle" fill="#FAF3E3" font-size="15" font-weight="800">收銀 ／ 服務櫃台</text>
-              <text x="135" y="442" text-anchor="middle" fill="#E5A95C" font-size="11">快速結帳・預購取貨・會員服務</text>
-            </g>
-            <g onclick="selectStoreZone('gift')" class="cursor-pointer group">
-              <rect x="425" y="375" width="185" height="75" rx="12" fill="#F7E4E1" stroke="#A84A3E" stroke-width="1.5" />
-              <text x="517" y="408" text-anchor="middle" fill="#A84A3E" font-size="14" font-weight="800">節慶禮盒 ／ 促銷區</text>
-              <text x="517" y="428" text-anchor="middle" fill="#6E584B" font-size="11">入口第一視覺・送禮伴手禮</text>
-            </g>
-            <rect x="275" y="472" width="130" height="36" rx="18" fill="#A84A3E" />
-            <text x="340" y="495" text-anchor="middle" fill="#FAF3E3" font-size="13" font-weight="800">▲ 主要入口（顧客進出）</text>
-            <rect x="625" y="476" width="150" height="28" rx="8" fill="#FBF0D9" stroke="#E5A95C" stroke-width="1.5" />
-            <text x="700" y="495" text-anchor="middle" fill="#3E2D23" font-size="12" font-weight="700">樂活e棧 品牌形象櫥窗</text>
-            <g id="svg-flow-staff">
-              <path d="M 220 118 L 180 185 L 180 330" fill="none" stroke="#E5A95C" stroke-width="3.5" stroke-linecap="round" class="flow-dash-staff" />
-              <path d="M 300 118 L 495 118 L 540 190" fill="none" stroke="#E5A95C" stroke-width="3.5" stroke-linecap="round" class="flow-dash-staff" />
-              <circle cx="180" cy="330" r="5" fill="#E5A95C" />
-              <circle cx="540" cy="190" r="5" fill="#E5A95C" />
-            </g>
-            <g id="svg-flow-customer">
-              <path d="M 355 468 L 355 430 Q 355 415 375 415 L 590 415 Q 620 415 620 380 L 620 215 Q 620 195 590 195 L 400 195" fill="none" stroke="#A84A3E" stroke-width="4" stroke-linecap="round" class="flow-dash-customer" />
-              <path d="M 215 215 Q 195 215 195 240 L 195 345 Q 195 365 220 365 L 285 365 Q 305 365 305 390 L 305 468" fill="none" stroke="#A84A3E" stroke-width="4" stroke-linecap="round" class="flow-dash-customer" />
-              <polygon points="305,472 298,458 312,458" fill="#A84A3E" />
-            </g>
-          </svg>
-        </div>
-
-        <div class="lg:col-span-4 space-y-4">
-          <div id="store-zone-detail" class="p-4 rounded-2xl bg-brand-yolkLight/85 border border-brand-yolk space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-brand-brick uppercase">分區機能檢視</span>
-              <span class="text-[11px] text-brand-muted">點擊左側平面圖切換</span>
-            </div>
-            <h4 id="zone-title" class="text-base font-extrabold text-brand-cocoa">整體動線：逆時針黃金環狀設計</h4>
-            <p id="zone-desc" class="text-xs text-brand-cocoa/85 leading-relaxed">
-              顧客自「主要入口」進入後，右側由「節慶禮盒／促銷區」作為第一視覺吸睛點，引導沿右側「零食區 → 低卡蒟蒻區」深入店內，經中央「商品展示島櫃」與後方「試吃／諮詢區」體驗後，順勢轉向左側「食品區 → 大豆製品區」冷鏈生鮮採買，最後於左下「收銀／服務櫃台」結帳離店，動線零死角。
-            </p>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-brand-cream border border-brand-caramel/25 space-y-2.5">
-            <h4 class="font-bold text-sm text-brand-cocoa">門市五大規劃重點</h4>
-            <ul class="space-y-2 text-xs text-brand-muted">
-              <li class="flex items-start gap-2"><span class="text-brand-brick font-bold">✔</span><span><strong class="text-brand-cocoa">動線流暢、視線開闊：</strong>中央島櫃採中低高度陳列，確保入口處可一眼望穿後方試吃區與兩側商品牆。</span></li>
-              <li class="flex items-start gap-2"><span class="text-brand-brick font-bold">✔</span><span><strong class="text-brand-cocoa">商品分類清晰：</strong>常溫乾貨、低卡蒟蒻、健康零食與低溫大豆製品分區明確。</span></li>
-              <li class="flex items-start gap-2"><span class="text-brand-brick font-bold">✔</span><span><strong class="text-brand-cocoa">試吃諮詢互動：</strong>針對高單價素食年菜與蒟蒻麵設置試吃桌，提升轉換率。</span></li>
-              <li class="flex items-start gap-2"><span class="text-brand-brick font-bold">✔</span><span><strong class="text-brand-cocoa">收銀服務便利：</strong>緊鄰出口左側，兼顧快速結帳與電商預購門市自取核銷。</span></li>
-              <li class="flex items-start gap-2"><span class="text-brand-brick font-bold">✔</span><span><strong class="text-brand-cocoa">備貨補貨高效率：</strong>後場備貨區直接對接左右兩側貨架走廊。</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <span class="text-xs font-bold text-brand-cream bg-brand-caramel px-2.5 py-0.5 rounded">視覺空間模擬</span>
-          <h3 class="font-bold text-base sm:text-lg text-brand-cocoa mt-1">樂活e棧（栗園門市）街景外觀與內部陳列模擬（版本一）</h3>
-          <p class="text-xs text-brand-muted mt-0.5">點擊圖片可放大檢視</p>
-        </div>
-        <span class="text-xs font-semibold text-brand-brick bg-brand-brickLight px-3 py-1 rounded-full border border-brand-brick/20">中和路400巷街角轉譯 × 實體陳列落地</span>
-      </div>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <figure class="rounded-2xl overflow-hidden bg-brand-cream border border-brand-caramel/25 flex flex-col justify-between">
-          <div class="relative group cursor-pointer overflow-hidden bg-[#EFE5D3]" onclick="openLightbox('./images/store-interior.jpg', '版本一｜樂活e棧・栗園門市 內部陳列模擬')">
-            <img src="./images/store-interior.jpg" alt="版本一內部陳列模擬圖" class="w-full h-64 sm:h-72 object-cover transition duration-300 group-hover:scale-[1.02]" />
-            <div class="absolute inset-0 bg-brand-cocoa/0 group-hover:bg-brand-cocoa/20 transition flex items-end justify-end p-3">
-              <span class="px-2.5 py-1 rounded-lg bg-brand-card/95 text-brand-cocoa text-xs font-bold shadow-sm">🔍 點擊放大檢視</span>
-            </div>
-          </div>
-          <figcaption class="p-4 sm:p-5 space-y-1">
-            <div class="font-extrabold text-sm sm:text-base text-brand-cocoa">內部陳列模擬（分區貨架、島櫃與試吃吧台）</div>
-            <p class="text-xs text-brand-muted">以溫潤木質樑柱與復古吊燈搭配暗磚紅分區標牌，呈現核心貨架與試吃區配置。</p>
-          </figcaption>
-        </figure>
-        <figure class="rounded-2xl overflow-hidden bg-brand-cream border border-brand-caramel/25 flex flex-col justify-between">
-          <div class="relative group cursor-pointer overflow-hidden bg-[#EFE5D3]" onclick="openLightbox('./images/store-exterior.jpg', '版本一｜樂活e棧・栗園門市 街景外觀模擬')">
-            <img src="./images/store-exterior.jpg" alt="版本一街景外觀模擬圖" class="w-full h-64 sm:h-72 object-cover transition duration-300 group-hover:scale-[1.02]" />
-            <div class="absolute inset-0 bg-brand-cocoa/0 group-hover:bg-brand-cocoa/20 transition flex items-end justify-end p-3">
-              <span class="px-2.5 py-1 rounded-lg bg-brand-card/95 text-brand-cocoa text-xs font-bold shadow-sm">🔍 點擊放大檢視</span>
-            </div>
-          </div>
-          <figcaption class="p-4 sm:p-5 space-y-1">
-            <div class="font-extrabold text-sm sm:text-base text-brand-cocoa">門市外觀模擬（中和路400巷街角視角）</div>
-            <p class="text-xs text-brand-muted">暗磚紅、焦糖木紋與奶油條紋遮陽篷，結合騎樓外擺座位與立牌強化辨識度。</p>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-
-  <!-- 設計版本二：昭和洋食 3D 配置圖 + 室內陳列 + 街景外觀 -->
-  <div id="design-v2" class="hidden space-y-6">
-    <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/25 card-shadow space-y-5">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div>
-          <span class="text-xs font-bold text-brand-cream bg-brand-brick px-2.5 py-0.5 rounded">版本二</span>
-          <h3 class="font-bold text-base sm:text-lg text-brand-cocoa mt-1">樂活E棧（Showa Western Café）30 坪昭和洋食風完整方案</h3>
-          <p class="text-xs text-brand-muted mt-0.5">約 99.2 m²（10.8m × 9.1m）｜結合素食食品專賣、冷藏冷凍櫃與現製輕食吧台</p>
-        </div>
-        <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
-          <span class="px-2.5 py-1 rounded-full bg-[#FAF3E3] text-brand-cocoa border border-brand-caramel/30">#FAF3E3 奶油白</span>
-          <span class="px-2.5 py-1 rounded-full bg-[#F4E5D0] text-brand-cocoa border border-brand-caramel/30">#B87A4B 焦糖棕</span>
-          <span class="px-2.5 py-1 rounded-full bg-[#FBF0D9] text-brand-cocoa border border-brand-yolk/60">#E5A95C 蛋黃暖橘</span>
-          <span class="px-2.5 py-1 rounded-full bg-[#F7E4E1] text-brand-brick border border-brand-brick/30">#A84A3E 暗磚紅</span>
-        </div>
-      </div>
-
-      <!-- 01 設備配置圖（3D 等角圖） -->
-      <figure class="rounded-2xl overflow-hidden bg-brand-cream border border-brand-caramel/25">
-        <div class="relative group cursor-pointer overflow-hidden bg-[#EFE5D3]" onclick="openLightbox('./images/v2-layout.jpg', '設計版本二｜01 設備配置圖（約 30 坪 / 10.8m × 9.1m）')">
-          <img src="./images/v2-layout.jpg" alt="設計版本二 01 設備配置圖" class="w-full max-h-[560px] object-contain mx-auto transition duration-300 group-hover:scale-[1.01]" />
-          <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-brand-card/95 text-brand-cocoa text-xs font-bold shadow-sm border border-brand-caramel/25">
-            🔍 點擊放大檢視配置圖
-          </div>
-        </div>
-        <figcaption class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-brand-caramel/20 text-xs">
+      <!-- 門市空間配置與雙動線互動示意圖 -->
+      <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <div class="font-extrabold text-brand-cocoa mb-1">主要尺寸與動線規格</div>
-            <p class="text-brand-muted leading-relaxed">面積約 99.2 m²（30 坪）、主通道寬約 1.8m、次通道寬 1.2–1.5m、貨架高 1.4–1.8m、收銀櫃長約 3.0m，保留原有廁所隔間。</p>
+            <h3 class="font-bold text-base sm:text-lg text-brand-cocoa">01 設備配置圖與雙向動線規劃（樂活e棧 栗園門市）</h3>
+            <p class="text-xs text-brand-muted mt-0.5">點擊分區區塊可檢視陳列商品與營運功能說明，支援切換顯示顧客/補貨動線</p>
           </div>
-          <div>
-            <div class="font-extrabold text-brand-cocoa mb-1">12 大功能區配置</div>
-            <p class="text-brand-muted leading-relaxed">入口迎賓區、產品區、大豆製品區、冷藏/冷凍區、商品展示島櫃、試吃/諮詢區、低卡蒟蒻區、零食區、節慶禮盒區、收銀櫃台、備貨/收納區、廁所。</p>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button onclick="toggleFlow('customer')" id="btn-flow-customer" class="px-3 py-1.5 rounded-lg bg-brand-brick text-brand-cream font-semibold flex items-center gap-1.5 cursor-pointer">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-yolk inline-block"></span> 顧客參觀選購動線
+            </button>
+            <button onclick="toggleFlow('staff')" id="btn-flow-staff" class="px-3 py-1.5 rounded-lg bg-brand-caramel text-brand-cream font-semibold flex items-center gap-1.5 cursor-pointer">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-cream inline-block"></span> 店員補貨／備貨動線
+            </button>
           </div>
-          <div>
-            <div class="font-extrabold text-brand-cocoa mb-1">主要材質與元素</div>
-            <p class="text-brand-muted leading-relaxed">木質櫃面、復古花磚、長虹玻璃、黃銅燈具、磚紅磁磚；紅箭頭為顧客主購物動線，藍虛線為店員補貨動線。</p>
-          </div>
-        </figcaption>
-      </figure>
+        </div>
 
-      <!-- 室內陳列 & 街景外觀雙圖 -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <figure class="rounded-2xl overflow-hidden bg-brand-cream border border-brand-caramel/25 flex flex-col justify-between">
-          <div class="relative group cursor-pointer overflow-hidden bg-[#EFE5D3]" onclick="openLightbox('./images/v2-interior.jpg', '設計版本二｜樂活E棧 室內陳列與吧台視角')">
-            <img src="./images/v2-interior.jpg" alt="設計版本二室內陳列模擬" class="w-full h-64 sm:h-72 object-cover transition duration-300 group-hover:scale-[1.02]" />
-            <div class="absolute inset-0 bg-brand-cocoa/0 group-hover:bg-brand-cocoa/20 transition flex items-end justify-end p-3">
-              <span class="px-2.5 py-1 rounded-lg bg-brand-card/95 text-brand-cocoa text-xs font-bold shadow-sm">🔍 點擊放大檢視</span>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 bg-[#F3E8D4] rounded-2xl p-3 sm:p-4 border border-brand-caramel/30 overflow-x-auto">
+            <svg viewBox="0 0 820 540" class="w-full h-auto min-w-[620px] select-none" role="img" aria-label="樂活e棧栗園門市設備配置與動線圖">
+              <rect x="20" y="20" width="780" height="470" rx="18" fill="#FFFDF8" stroke="#3E2D23" stroke-width="4" />
+
+              <g onclick="selectStoreZone('storage')" class="cursor-pointer group">
+                <rect x="40" y="36" width="440" height="82" rx="10" fill="#F4E5D0" stroke="#B87A4B" stroke-width="1.5" class="group-hover:opacity-90 transition" />
+                <text x="260" y="72" text-anchor="middle" fill="#3E2D23" font-size="15" font-weight="800">備貨 ／ 收納區（後場冷鏈與常溫倉儲）</text>
+                <text x="260" y="94" text-anchor="middle" fill="#6E584B" font-size="11">高效率理貨、冷凍庫存與包材收納</text>
+              </g>
+
+              <g onclick="selectStoreZone('room')" class="cursor-pointer group">
+                <rect x="500" y="36" width="280" height="125" rx="10" fill="#FAF3E3" stroke="#8C7365" stroke-width="1.5" stroke-dasharray="4 3" class="group-hover:opacity-90 transition" />
+                <text x="640" y="92" text-anchor="middle" fill="#3E2D23" font-size="15" font-weight="800">獨立隔間</text>
+                <text x="640" y="114" text-anchor="middle" fill="#6E584B" font-size="12">（依現場用途：行政辦公／冷凍設備機房）</text>
+              </g>
+
+              <g onclick="selectStoreZone('tasting')" class="cursor-pointer group">
+                <rect x="195" y="135" width="180" height="72" rx="12" fill="#FBF0D9" stroke="#E5A95C" stroke-width="2" class="group-hover:opacity-90 transition" />
+                <text x="285" y="168" text-anchor="middle" fill="#A84A3E" font-size="14" font-weight="800">試吃 ／ 諮詢區</text>
+                <text x="285" y="188" text-anchor="middle" fill="#6E584B" font-size="11">年菜體驗・營養飲控諮詢</text>
+              </g>
+
+              <g onclick="selectStoreZone('food')" class="cursor-pointer group">
+                <rect x="40" y="135" width="125" height="105" rx="10" fill="#F4E5D0" stroke="#B87A4B" stroke-width="1.5" class="group-hover:opacity-90 transition" />
+                <text x="102" y="182" text-anchor="middle" fill="#3E2D23" font-size="14" font-weight="800">食品區</text>
+                <text x="102" y="202" text-anchor="middle" fill="#6E584B" font-size="11">乾貨・常溫食品</text>
+              </g>
+
+              <g onclick="selectStoreZone('soy')" class="cursor-pointer group">
+                <rect x="40" y="255" width="125" height="105" rx="10" fill="#F9EBE3" stroke="#C47D5B" stroke-width="1.5" class="group-hover:opacity-90 transition" />
+                <text x="102" y="302" text-anchor="middle" fill="#A84A3E" font-size="14" font-weight="800">大豆製品區</text>
+                <text x="102" y="322" text-anchor="middle" fill="#6E584B" font-size="11">豆腐・豆干・豆漿</text>
+              </g>
+
+              <g onclick="selectStoreZone('island')" class="cursor-pointer group">
+                <rect x="235" y="232" width="240" height="110" rx="14" fill="#B87A4B" stroke="#3E2D23" stroke-width="2" class="group-hover:opacity-95 transition" />
+                <text x="355" y="282" text-anchor="middle" fill="#FAF3E3" font-size="16" font-weight="800">商品展示島櫃</text>
+                <text x="355" y="305" text-anchor="middle" fill="#FBF0D9" font-size="12">（精選・人氣商品・當季主推）</text>
+              </g>
+
+              <g onclick="selectStoreZone('konjac')" class="cursor-pointer group">
+                <rect x="645" y="180" width="135" height="105" rx="10" fill="#F4E5D0" stroke="#B87A4B" stroke-width="1.5" class="group-hover:opacity-90 transition" />
+                <text x="712" y="228" text-anchor="middle" fill="#3E2D23" font-size="14" font-weight="800">低卡蒟蒻區</text>
+                <text x="712" y="248" text-anchor="middle" fill="#6E584B" font-size="11">蒟蒻麵・蒟蒻零食</text>
+              </g>
+
+              <g onclick="selectStoreZone('snack')" class="cursor-pointer group">
+                <rect x="645" y="300" width="135" height="115" rx="10" fill="#FBF0D9" stroke="#E5A95C" stroke-width="1.5" class="group-hover:opacity-90 transition" />
+                <text x="712" y="352" text-anchor="middle" fill="#3E2D23" font-size="14" font-weight="800">零食區</text>
+                <text x="712" y="372" text-anchor="middle" fill="#6E584B" font-size="11">堅果・健康零食等</text>
+              </g>
+
+              <g onclick="selectStoreZone('cashier')" class="cursor-pointer group">
+                <rect x="40" y="382" width="190" height="85" rx="12" fill="#3E2D23" stroke="#241913" stroke-width="2" class="group-hover:opacity-95 transition" />
+                <text x="135" y="420" text-anchor="middle" fill="#FAF3E3" font-size="15" font-weight="800">收銀 ／ 服務櫃台</text>
+                <text x="135" y="442" text-anchor="middle" fill="#E5A95C" font-size="11">快速結帳・預購取貨・會員服務</text>
+              </g>
+
+              <g onclick="selectStoreZone('gift')" class="cursor-pointer group">
+                <rect x="425" y="375" width="185" height="75" rx="12" fill="#F7E4E1" stroke="#A84A3E" stroke-width="1.5" class="group-hover:opacity-90 transition" />
+                <text x="517" y="408" text-anchor="middle" fill="#A84A3E" font-size="14" font-weight="800">節慶禮盒 ／ 促銷區</text>
+                <text x="517" y="428" text-anchor="middle" fill="#6E584B" font-size="11">入口第一視覺・送禮伴手禮</text>
+              </g>
+
+              <rect x="275" y="472" width="130" height="36" rx="18" fill="#A84A3E" />
+              <text x="340" y="495" text-anchor="middle" fill="#FAF3E3" font-size="13" font-weight="800">▲ 主要入口（顧客進出）</text>
+
+              <rect x="625" y="476" width="150" height="28" rx="8" fill="#FBF0D9" stroke="#E5A95C" stroke-width="1.5" />
+              <text x="700" y="495" text-anchor="middle" fill="#3E2D23" font-size="12" font-weight="700">樂活e棧 品牌形象櫥窗</text>
+
+              <g id="svg-flow-staff">
+                <path d="M 220 118 L 180 185 L 180 330" fill="none" stroke="#E5A95C" stroke-width="3.5" stroke-linecap="round" class="flow-dash-staff" />
+                <path d="M 300 118 L 495 118 L 540 190" fill="none" stroke="#E5A95C" stroke-width="3.5" stroke-linecap="round" class="flow-dash-staff" />
+                <circle cx="180" cy="330" r="5" fill="#E5A95C" />
+                <circle cx="540" cy="190" r="5" fill="#E5A95C" />
+              </g>
+
+              <g id="svg-flow-customer">
+                <path d="M 355 468 L 355 430 Q 355 415 375 415 L 590 415 Q 620 415 620 380 L 620 215 Q 620 195 590 195 L 400 195" fill="none" stroke="#A84A3E" stroke-width="4" stroke-linecap="round" class="flow-dash-customer" />
+                <path d="M 215 215 Q 195 215 195 240 L 195 345 Q 195 365 220 365 L 285 365 Q 305 365 305 390 L 305 468" fill="none" stroke="#A84A3E" stroke-width="4" stroke-linecap="round" class="flow-dash-customer" />
+                <polygon points="305,472 298,458 312,458" fill="#A84A3E" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-4 space-y-4">
+            <div id="store-zone-detail" class="p-4 rounded-2xl bg-brand-yolkLight/85 border border-brand-yolk space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-brand-brick uppercase">分區機能檢視</span>
+                <span class="text-[11px] text-brand-muted">點擊左側平面圖切換</span>
+              </div>
+              <h4 id="zone-title" class="text-base font-extrabold text-brand-cocoa">整體動線：逆時針黃金環狀設計</h4>
+              <p id="zone-desc" class="text-xs text-brand-cocoa/85 leading-relaxed">
+                顧客自「主要入口」進入後，右側由「節慶禮盒／促銷區」作為第一視覺吸睛點，引導沿右側「零食區 → 低卡蒟蒻區」深入店內，經中央「商品展示島櫃」與後方「試吃／諮詢區」體驗後，順勢轉向左側「食品區 → 大豆製品區」冷鏈生鮮採買，最後於左下「收銀／服務櫃台」結帳離店，動線零死角。
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-brand-cream border border-brand-caramel/25 space-y-2.5">
+              <h4 class="font-bold text-sm text-brand-cocoa">門市五大規劃重點</h4>
+              <ul class="space-y-2 text-xs text-brand-muted">
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-brick font-bold">✔</span>
+                  <span><strong class="text-brand-cocoa">動線流暢、視線開闊：</strong>中央島櫃採中低高度陳列，確保入口處可一眼望穿後方試吃區與兩側商品牆。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-brick font-bold">✔</span>
+                  <span><strong class="text-brand-cocoa">商品分類清晰：</strong>常溫乾貨、低卡蒟蒻、健康零食與低溫大豆製品分區明確，縮短通勤族決策時間。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-brick font-bold">✔</span>
+                  <span><strong class="text-brand-cocoa">試吃諮詢互動：</strong>針對高單價素食年菜與蒟蒻麵設置試吃桌，有效提升轉換率與客單價。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-brick font-bold">✔</span>
+                  <span><strong class="text-brand-cocoa">收銀服務便利：</strong>緊鄰出口左側，兼顧快速結帳與電商預購門市自取核銷。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-brick font-bold">✔</span>
+                  <span><strong class="text-brand-cocoa">備貨補貨高效率：</strong>後場備貨區直接對接左右兩側貨架走廊，尖峰補貨不干擾顧客選購。</span>
+                </li>
+              </ul>
             </div>
           </div>
-          <figcaption class="p-4 sm:p-5 space-y-1">
-            <div class="font-extrabold text-sm sm:text-base text-brand-cocoa">室內陳列模擬（拱門吧台、中央島櫃與雙門冷鏈櫃）</div>
-            <p class="text-xs text-brand-muted">左側配置冷藏點心櫃與咖啡機吧台，中央以格紋布島櫃展示主推商品，右側整合低卡蒟蒻與玻璃門冷藏/冷凍櫃。</p>
-          </figcaption>
-        </figure>
-
-        <figure class="rounded-2xl overflow-hidden bg-brand-cream border border-brand-caramel/25 flex flex-col justify-between">
-          <div class="relative group cursor-pointer overflow-hidden bg-[#EFE5D3]" onclick="openLightbox('./images/v2-exterior.jpg', '設計版本二｜樂活E棧 昭和洋食街景外觀')">
-            <img src="./images/v2-exterior.jpg" alt="設計版本二街景外觀模擬" class="w-full h-64 sm:h-72 object-cover transition duration-300 group-hover:scale-[1.02]" />
-            <div class="absolute inset-0 bg-brand-cocoa/0 group-hover:bg-brand-cocoa/20 transition flex items-end justify-end p-3">
-              <span class="px-2.5 py-1 rounded-lg bg-brand-card/95 text-brand-cocoa text-xs font-bold shadow-sm">🔍 點擊放大檢視</span>
-            </div>
-          </div>
-          <figcaption class="p-4 sm:p-5 space-y-1">
-            <div class="font-extrabold text-sm sm:text-base text-brand-cocoa">門市外觀模擬（拱形招牌、素食專賣立牌與落地櫥窗）</div>
-            <p class="text-xs text-brand-muted">以「素食食品專賣／健康·美味·永續」雙側燈箱搭配紅白條紋雨遮與右側產品櫥窗，提升街角吸客力。</p>
-          </figcaption>
-        </figure>
+        </div>
       </div>
-    </div>
-  </div>
 
-  <!-- 數據驅動開店落地策略總結（雙版本共用） -->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-    <div class="bg-brand-card rounded-2xl p-5 border border-brand-caramel/20 card-shadow space-y-2">
-      <div class="w-9 h-9 rounded-xl bg-brand-brick text-brand-cream font-extrabold flex items-center justify-center text-sm">01</div>
-      <h4 class="font-extrabold text-base text-brand-cocoa">雙軌商品與包裝策略</h4>
-      <p class="text-xs text-brand-muted leading-relaxed">
-        針對 <strong>58% 女性</strong>與 <strong>20-49歲通勤族 (68%)</strong> 拆分單人/雙人輕量包，並保留素食年菜與禮盒服務在地 <strong>52% 熟齡家庭</strong>。
-      </p>
-    </div>
-    <div class="bg-brand-card rounded-2xl p-5 border border-brand-caramel/20 card-shadow space-y-2">
-      <div class="w-9 h-9 rounded-xl bg-brand-caramel text-brand-cream font-extrabold flex items-center justify-center text-sm">02</div>
-      <h4 class="font-extrabold text-base text-brand-cocoa">雙尖峰時段營運節奏</h4>
-      <p class="text-xs text-brand-muted leading-relaxed">
-        順應 <strong>17:00–22:00 晚間尖峰 (47.0%)</strong> 強化即食晚餐與試吃；假日聚焦 <strong>11:00–14:00 午間 (33.0%)</strong> 家庭與伴手禮推廣。
-      </p>
-    </div>
-    <div class="bg-brand-card rounded-2xl p-5 border border-brand-caramel/20 card-shadow space-y-2">
-      <div class="w-9 h-9 rounded-xl bg-brand-yolk text-brand-cocoa font-extrabold flex items-center justify-center text-sm">03</div>
-      <h4 class="font-extrabold text-base text-brand-cocoa">OMO 線上線下導流閉環</h4>
-      <p class="text-xs text-brand-muted leading-relaxed">
-        以實體門市作為「試吃體驗＋冷藏取貨站」，串聯線上大組數年菜與禮盒宅配，兼顧坪效與客單價。
-      </p>
-    </div>
-  </div>
-</section>
+      <!-- 門市外觀與內部陳列視覺模擬展示區 -->
+      <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-caramel/20 card-shadow space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold text-brand-cream bg-brand-caramel px-2.5 py-0.5 rounded">視覺空間模擬</span>
+            <h3 class="font-bold text-base sm:text-lg text-brand-cocoa mt-1">樂活e棧（栗園門市）街景外觀與內部陳列模擬</h3>
+            <p class="text-xs text-brand-muted mt-0.5">採用日系昭和洋食復古暖色系（奶油白、焦糖棕、蛋黃暖橘、暗磚紅），點擊圖片可放大檢視</p>
+          </div>
+          <span class="text-xs font-semibold text-brand-brick bg-brand-brickLight px-3 py-1 rounded-full border border-brand-brick/20">
+            中和路400巷街角轉譯 × 實體陳列落地
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <figure class="rounded-2xl overflow-hidden bg-brand-cream border border-brand-caramel/25 flex flex-col justify-between">
+            <div class="relative group cursor-pointer overflow-hidden bg-[#EFE5D3]" onclick="openLightbox('./images/store-interior.jpg', '樂活e棧・栗園門市 內部陳列模擬')">
+              <img
+                src="./images/store-interior.jpg"
+                alt="樂活e棧栗園門市內部陳列模擬圖"
+                class="w-full h-64 sm:h-72 object-cover transition duration-300 group-hover:scale-[1.02]"
+              />
+              <div class="absolute inset-0 bg-brand-cocoa/0 group-hover:bg-brand-cocoa/20 transition flex items-end justify-end p-3">
+                <span class="px-2.5 py-1 rounded-lg bg-brand-card/95 text-brand-cocoa text-xs font-bold shadow-sm">🔍 點擊放大檢視</span>
+              </div>
+            </div>
+            <figcaption class="p-4 sm:p-5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-extrabold text-sm sm:text-base text-brand-cocoa">內部陳列模擬（分區貨架、島櫃與試吃吧台）</span>
+                <span class="text-[11px] font-bold text-brand-brick bg-brand-yolkLight px-2 py-0.5 rounded border border-brand-yolk/60 shrink-0">室內動線</span>
+              </div>
+              <p class="text-xs text-brand-muted leading-relaxed">
+                以溫潤木質樑柱與復古吊燈搭配暗磚紅分區標牌，完整呈現「收銀／服務櫃台」、「食品區」、「大豆製品區」、「試吃／諮詢區」、「商品展示島櫃」、「低卡蒟蒻區」、「零食區」與入口「節慶禮盒・促銷區」。
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="rounded-2xl overflow-hidden bg-brand-cream border border-brand-caramel/25 flex flex-col justify-between">
+            <div class="relative group cursor-pointer overflow-hidden bg-[#EFE5D3]" onclick="openLightbox('./images/store-exterior.jpg', '樂活e棧・栗園門市 街景外觀模擬')">
+              <img
+                src="./images/store-exterior.jpg"
+                alt="樂活e棧栗園門市街景外觀模擬圖"
+                class="w-full h-64 sm:h-72 object-cover transition duration-300 group-hover:scale-[1.02]"
+              />
+              <div class="absolute inset-0 bg-brand-cocoa/0 group-hover:bg-brand-cocoa/20 transition flex items-end justify-end p-3">
+                <span class="px-2.5 py-1 rounded-lg bg-brand-card/95 text-brand-cocoa text-xs font-bold shadow-sm">🔍 點擊放大檢視</span>
+              </div>
+            </div>
+            <figcaption class="p-4 sm:p-5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-extrabold text-sm sm:text-base text-brand-cocoa">門市外觀模擬（中和路400巷街角視角）</span>
+                <span class="text-[11px] font-bold text-brand-caramelDark bg-brand-caramelLight px-2 py-0.5 rounded border border-brand-caramel/30 shrink-0">街景能見度</span>
+              </div>
+              <p class="text-xs text-brand-muted leading-relaxed">
+                保留原街景角地建築與動線條件，將招牌與遮陽篷轉譯為暗磚紅、焦糖木紋與奶油條紋，並設置騎樓外擺座位與 A 字立牌，強化捷運通勤族與社區散步客群的辨識度與停留意願。
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 數據驅動開店落地策略總結 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-brand-card rounded-2xl p-5 border border-brand-caramel/20 card-shadow space-y-2">
+          <div class="w-9 h-9 rounded-xl bg-brand-brick text-brand-cream font-extrabold flex items-center justify-center text-sm">01</div>
+          <h4 class="font-extrabold text-base text-brand-cocoa">雙軌商品與包裝策略</h4>
+          <p class="text-xs text-brand-muted leading-relaxed">
+            針對 <strong>58% 女性</strong>與 <strong>20-49歲通勤族 (68%)</strong>，將 PChome 多入組拆分為單人/雙人輕量包（$150~$350），主推低卡蒟蒻麵、巴斯克/生乳捲午茶；同時保留大份量素食年菜與禮盒（$900~$1,700），服務在地 <strong>52% 熟齡高所得家庭</strong>。
+          </p>
+        </div>
+
+        <div class="bg-brand-card rounded-2xl p-5 border border-brand-caramel/20 card-shadow space-y-2">
+          <div class="w-9 h-9 rounded-xl bg-brand-caramel text-brand-cream font-extrabold flex items-center justify-center text-sm">02</div>
+          <h4 class="font-extrabold text-base text-brand-cocoa">雙尖峰時段營運節奏</h4>
+          <p class="text-xs text-brand-muted leading-relaxed">
+            順應 <strong>17:00–22:00 晚間尖峰 (47.0%)</strong>，於 16:30 後加強熟食料理包、豆腐豆干與即食晚餐陳列與試吃，攔截永安市場站出站返家人潮；假日則強化 <strong>11:00–14:00 午間 (33.0%)</strong> 四號公園家庭客與伴手禮推廣。
+          </p>
+        </div>
+
+        <div class="bg-brand-card rounded-2xl p-5 border border-brand-caramel/20 card-shadow space-y-2">
+          <div class="w-9 h-9 rounded-xl bg-brand-yolk text-brand-cocoa font-extrabold flex items-center justify-center text-sm">03</div>
+          <h4 class="font-extrabold text-base text-brand-cocoa">OMO 線上線下導流閉環</h4>
+          <p class="text-xs text-brand-muted leading-relaxed">
+            發揮樂活e棧既有電商優勢，實體門市作為「體驗＋即時補貨站」，提供<strong>「門市試吃體驗 → 掃碼訂購大組數年菜禮盒宅配」</strong>及<strong>「線上預購 → 永安市場門市免運自取」</strong>，兼顧坪效與高客單價表現。
+          </p>
+        </div>
+      </div>
+    </section>
 
     <!-- 模組七：研究團隊 / 小組成員名單（純文字靜態顯示） -->
     <section id="mod-7" class="report-module scroll-mt-32 space-y-6">
@@ -1800,26 +1767,7 @@
       document.getElementById('zone-title').textContent = info.title;
       document.getElementById('zone-desc').textContent = info.desc;
     }
-// 加入至原本 <script> 區塊中（可放在 selectStoreZone 附近）
-function switchDesignVersion(ver) {
-  const v1El = document.getElementById('design-v1');
-  const v2El = document.getElementById('design-v2');
-  const btnV1 = document.getElementById('btn-v1');
-  const btnV2 = document.getElementById('btn-v2');
-  if (!v1El || !v2El || !btnV1 || !btnV2) return;
 
-  const isV1 = ver === 'v1';
-  v1El.classList.toggle('hidden', !isV1);
-  v2El.classList.toggle('hidden', isV1);
-
-  btnV1.className = isV1
-    ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-brick text-brand-cream transition cursor-pointer'
-    : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-brand-muted hover:text-brand-cocoa transition cursor-pointer';
-
-  btnV2.className = !isV1
-    ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-brick text-brand-cream transition cursor-pointer'
-    : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-brand-muted hover:text-brand-cocoa transition cursor-pointer';
-}
     function toggleFlow(type) {
       if (type === 'customer') {
         flowCustomerVisible = !flowCustomerVisible;
