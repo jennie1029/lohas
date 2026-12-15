@@ -850,12 +850,12 @@
       </div>
     </section>
 
-    <!-- 模組五：租金趨勢與交通生活機能 -->
+    <!-- 模組五：租金趨勢、營收與獲利試算、交通生活機能 -->
     <section id="mod-5" class="report-module scroll-mt-32 space-y-6">
       <div class="border-b border-brand-caramel/25 pb-4">
         <span class="text-xs font-bold uppercase tracking-wider text-brand-cream bg-brand-brick px-2.5 py-1 rounded-md">MODULE 05</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-cocoa mt-2">區域租金趨勢、目標客群營收估算與交通機能</h2>
-        <p class="text-sm text-brand-muted mt-1">評估 25Q4 至 26Q3 單坪承租租金走勢、50歲以上女性目標客群營收公式試算，以及 300m 內大眾運輸與公共設施。</p>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-cocoa mt-2">區域租金趨勢、營收獲利試算與交通機能</h2>
+        <p class="text-sm text-brand-muted mt-1">評估 25Q4 至 26Q3 單坪承租租金走勢、月營收與獲利模型試算，以及 300m 內大眾運輸與公共設施。</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -888,108 +888,6 @@
             <div class="relative h-60 w-full">
               <canvas id="chartRentTrend"></canvas>
             </div>
-          </div>
-
-          <!-- 50歲以上女性目標客群月營收估算卡片 -->
-          <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-brick/35 card-shadow space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <span class="text-xs font-bold text-brand-cream bg-brand-caramel px-2 py-0.5 rounded">目標客群營收推估模型</span>
-                <h3 class="font-bold text-base sm:text-lg text-brand-cocoa mt-1">月營收公式試算：人口數 × 50歲以上女性 × 來客率 30% × 平均客單價</h3>
-              </div>
-              <span class="text-[11px] font-semibold text-brand-brick bg-brand-brickLight px-2.5 py-1 rounded-full border border-brand-brick/20 shrink-0">
-                推估比例：50歲+比例 × 女性比例
-              </span>
-            </div>
-
-            <!-- 互動參數控制列 -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-brand-cream border border-brand-caramel/20">
-              <div>
-                <label for="rev-pop-base" class="block text-[11px] font-bold text-brand-cocoa mb-1">1. 人口統計口徑</label>
-                <select id="rev-pop-base" onchange="calculateTargetRevenue()" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-brand-card border border-brand-caramel/30 rounded-lg text-brand-cocoa focus:outline-none focus:border-brand-brick">
-                  <option value="consumer">同產業消費人流 (290,000人/月)</option>
-                  <option value="resident">在地常住戶籍人口 (12,000人)</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="rev-visit-rate" class="block text-[11px] font-bold text-brand-cocoa mb-1">
-                  2. 目標客群來客轉換率：<span id="rev-visit-rate-label" class="text-brand-brick">30%</span>
-                </label>
-                <input type="range" id="rev-visit-rate" min="5" max="60" value="30" oninput="calculateTargetRevenue()" class="w-full accent-brand-brick cursor-pointer mt-1.5" />
-              </div>
-
-              <div>
-                <label for="rev-avg-ticket" class="block text-[11px] font-bold text-brand-cocoa mb-1">3. 平均客單價基準</label>
-                <select id="rev-avg-ticket" onchange="calculateTargetRevenue()" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-brand-card border border-brand-caramel/30 rounded-lg text-brand-cocoa focus:outline-none focus:border-brand-brick">
-                  <option value="213">全區同業平均客單價 ($213)</option>
-                  <option value="396">周邊三大有機競品均價 ($396)</option>
-                  <option value="362">聖德科斯永安門市 ($362)</option>
-                  <option value="427">里仁永和永貞店 ($427)</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- 即時計算過程與結果 -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div class="p-3 rounded-xl bg-brand-cream/80 border border-brand-caramel/20">
-                <div class="text-[11px] text-brand-muted">50歲+女性推估佔比</div>
-                <div id="rev-segment-pct" class="text-lg font-extrabold text-brand-cocoa mt-0.5">8.12%</div>
-                <div id="rev-segment-formula" class="text-[10px] text-brand-muted mt-0.5">14% × 58% = 23,548人</div>
-              </div>
-              <div class="p-3 rounded-xl bg-brand-cream/80 border border-brand-caramel/20">
-                <div class="text-[11px] text-brand-muted">預估月來客數 (30%)</div>
-                <div id="rev-monthly-visitors" class="text-lg font-extrabold text-brand-caramelDark mt-0.5">7,064 人</div>
-                <div class="text-[10px] text-brand-muted mt-0.5">日均約 <span id="rev-daily-visitors" class="font-bold text-brand-cocoa">235</span> 位熟齡女客</div>
-              </div>
-              <div class="p-3 rounded-xl bg-brand-yolkLight border border-brand-yolk/60">
-                <div class="text-[11px] text-brand-cocoa font-semibold">全區均價 ($213) 推估</div>
-                <div id="rev-result-area" class="text-lg font-extrabold text-brand-brick mt-0.5">150.5 萬元</div>
-                <div class="text-[10px] text-brand-cocoa/80 mt-0.5">貼近全區單店均 152 萬</div>
-              </div>
-              <div class="p-3 rounded-xl bg-brand-brickLight border border-brand-brick/30">
-                <div class="text-[11px] text-brand-brick font-semibold">依所選客單價推估月營收</div>
-                <div id="rev-result-selected" class="text-lg font-extrabold text-brand-brick mt-0.5">150.5 萬元</div>
-                <div id="rev-result-exact" class="text-[10px] text-brand-cocoa/80 mt-0.5">精確值：$1,504,717 /月</div>
-              </div>
-            </div>
-
-            <!-- 雙口徑對照摘要表 -->
-            <div class="overflow-x-auto border border-brand-caramel/20 rounded-xl">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr class="bg-brand-caramelLight/80 text-brand-cocoa border-b border-brand-caramel/25">
-                    <th class="py-2 px-3 font-bold">人口基準口徑</th>
-                    <th class="py-2 px-3 font-bold text-right">人口基數</th>
-                    <th class="py-2 px-3 font-bold text-right">50歲+女性比例</th>
-                    <th class="py-2 px-3 font-bold text-right">來客數 (30%)</th>
-                    <th class="py-2 px-3 font-bold text-right">客單價 $213</th>
-                    <th class="py-2 px-3 font-bold text-right">有機均價 $396</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-brand-caramel/15 bg-brand-card">
-                  <tr>
-                    <td class="py-2 px-3 font-bold text-brand-cocoa">同產業消費人口（含流動客）</td>
-                    <td class="py-2 px-3 text-right text-brand-muted">290,000 人</td>
-                    <td class="py-2 px-3 text-right text-brand-cocoa">8.12% (14%×58%)</td>
-                    <td class="py-2 px-3 text-right font-semibold text-brand-cocoa">7,064 人/月</td>
-                    <td class="py-2 px-3 text-right font-extrabold text-brand-brick">150.5 萬元/月</td>
-                    <td class="py-2 px-3 text-right font-extrabold text-brand-caramelDark">279.7 萬元/月</td>
-                  </tr>
-                  <tr>
-                    <td class="py-2 px-3 font-bold text-brand-cocoa">在地常住戶籍（純社區基本盤）</td>
-                    <td class="py-2 px-3 text-right text-brand-muted">12,000 人</td>
-                    <td class="py-2 px-3 text-right text-brand-cocoa">28.60% (52%×55%)</td>
-                    <td class="py-2 px-3 text-right font-semibold text-brand-cocoa">1,030 人/月</td>
-                    <td class="py-2 px-3 text-right font-extrabold text-brand-brick">21.9 萬元/月</td>
-                    <td class="py-2 px-3 text-right font-extrabold text-brand-caramelDark">40.8 萬元/月</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="text-[11px] text-brand-muted leading-relaxed">
-              ※ 判讀說明：上述模型僅計算「50歲以上女性」單一熟齡養生基本盤；若疊加商圈主力 <strong>20–49 歲青壯年飲控與上班族客群（佔消費人流 68%）</strong>，實際門市營收天花板具備顯著上行空間。
-            </p>
           </div>
 
           <!-- 店面坪數與月租金試算工具 -->
@@ -1032,6 +930,100 @@
                 <div class="text-[11px] text-brand-brick font-medium mt-1">巷弄店面具備極佳獲利安全邊際</div>
               </div>
             </div>
+          </div>
+
+          <!-- 月營收與獲利估算模型（整合公式與成本假設） -->
+          <div class="bg-brand-card rounded-2xl p-5 sm:p-6 border border-brand-brick/35 card-shadow space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-brand-cream bg-brand-caramel px-2 py-0.5 rounded">營收與獲利試算器</span>
+                <h3 class="font-bold text-base sm:text-lg text-brand-cocoa mt-1">月營收＝目標客流量×轉換率×客單價｜獲利＝營收−店租−進貨−人事−雜支−耗材</h3>
+              </div>
+              <span id="profit-breakeven-badge" class="text-[11px] font-bold text-brand-brick bg-brand-brickLight px-2.5 py-1 rounded-full border border-brand-brick/25 shrink-0">
+                損益兩平：$298,150/月
+              </span>
+            </div>
+
+            <!-- 互動參數控制列 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-3.5 rounded-xl bg-brand-cream border border-brand-caramel/20">
+              <div>
+                <label for="rev-pop-base" class="block text-[11px] font-bold text-brand-cocoa mb-1">目標客流量口徑</label>
+                <select id="rev-pop-base" onchange="calculateTargetRevenue()" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-brand-card border border-brand-caramel/30 rounded-lg text-brand-cocoa focus:outline-none focus:border-brand-brick">
+                  <option value="consumer">消費人流 50歲+女 (23,548)</option>
+                  <option value="resident">在地戶籍 50歲+女 (3,432)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="rev-visit-rate" class="block text-[11px] font-bold text-brand-cocoa mb-1">
+                  轉換率：<span id="rev-visit-rate-label" class="text-brand-brick">30%</span>
+                </label>
+                <input type="range" id="rev-visit-rate" min="5" max="60" value="30" oninput="calculateTargetRevenue()" class="w-full accent-brand-brick cursor-pointer mt-1.5" />
+              </div>
+
+              <div>
+                <label for="rev-avg-ticket" class="block text-[11px] font-bold text-brand-cocoa mb-1">客單價基準</label>
+                <select id="rev-avg-ticket" onchange="calculateTargetRevenue()" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-brand-card border border-brand-caramel/30 rounded-lg text-brand-cocoa focus:outline-none focus:border-brand-brick">
+                  <option value="213">全區均價 ($213)</option>
+                  <option value="396">有機競品均價 ($396)</option>
+                  <option value="362">聖德科斯 ($362)</option>
+                  <option value="427">里仁 ($427)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="profit-rent-mode" class="block text-[11px] font-bold text-brand-cocoa mb-1">店租基準（連動坪數）</label>
+                <select id="profit-rent-mode" onchange="calculateTargetRevenue()" class="w-full px-2.5 py-1.5 text-xs font-semibold bg-brand-card border border-brand-caramel/30 rounded-lg text-brand-cocoa focus:outline-none focus:border-brand-brick">
+                  <option value="median">中位數 1,303元/坪</option>
+                  <option value="avg">區域均價 1,860元/坪</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 即時計算結果 -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="p-3 rounded-xl bg-brand-cream/85 border border-brand-caramel/20">
+                <div class="text-[11px] text-brand-muted">預估消費人次</div>
+                <div id="rev-monthly-visitors" class="text-lg font-extrabold text-brand-cocoa mt-0.5">7,064 人</div>
+                <div id="rev-segment-formula" class="text-[10px] text-brand-muted mt-0.5">23,548 × 30%</div>
+              </div>
+              <div class="p-3 rounded-xl bg-brand-yolkLight border border-brand-yolk/60">
+                <div class="text-[11px] text-brand-cocoa font-semibold">推估月營收</div>
+                <div id="rev-result-selected" class="text-lg font-extrabold text-brand-brick mt-0.5">$1,504,717</div>
+                <div id="rev-result-area" class="text-[10px] text-brand-cocoa/80 mt-0.5">約 150.5 萬元/月</div>
+              </div>
+              <div class="p-3 rounded-xl bg-brand-cream/85 border border-brand-caramel/20">
+                <div class="text-[11px] text-brand-muted">成本合計 (進貨+固支)</div>
+                <div id="profit-total-cost" class="text-lg font-extrabold text-brand-caramelDark mt-0.5">$780,777</div>
+                <div id="profit-cost-breakdown" class="text-[10px] text-brand-muted mt-0.5">進貨 $601,887 + 固支 $178,890</div>
+              </div>
+              <div id="profit-card" class="p-3 rounded-xl bg-brand-brickLight border border-brand-brick/35">
+                <div class="text-[11px] text-brand-brick font-semibold">預估月獲利</div>
+                <div id="profit-result-amount" class="text-lg font-extrabold text-brand-brick mt-0.5">+$723,940</div>
+                <div id="profit-margin-label" class="text-[10px] text-brand-cocoa/85 mt-0.5">淨利率 48.1%</div>
+              </div>
+            </div>
+
+            <!-- 雙口徑與雙客單價對照摘要表 -->
+            <div class="overflow-x-auto border border-brand-caramel/20 rounded-xl">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-brand-caramelLight/80 text-brand-cocoa border-b border-brand-caramel/25">
+                    <th class="py-2 px-3 font-bold">情境口徑（轉換率 30%）</th>
+                    <th class="py-2 px-3 font-bold text-right">目標客流量</th>
+                    <th class="py-2 px-3 font-bold text-right">客單價</th>
+                    <th class="py-2 px-3 font-bold text-right">月營收</th>
+                    <th class="py-2 px-3 font-bold text-right">進貨40%+固支</th>
+                    <th class="py-2 px-3 font-bold text-right">預估月獲利</th>
+                  </tr>
+                </thead>
+                <tbody id="profit-summary-tbody" class="divide-y divide-brand-caramel/15 bg-brand-card"></tbody>
+              </table>
+            </div>
+
+            <p class="text-[11px] text-brand-muted leading-relaxed">
+              ※ 固定成本假設：店租依上方坪數連動、人事 $96,315（33,500×2.5×115%）、雜支 $30,000、耗材 $20,000；進貨成本預設營收 40%[cite: 21]。若納入 20–49 歲青壯年流動客群（佔消費人流 68%），實際營收與獲利具備更大上行空間。
+            </p>
           </div>
         </div>
 
@@ -1676,33 +1668,78 @@
       document.getElementById('competitor-count-label').textContent = `目前顯示 ${list.length} / 57 筆店家資料`;
     }
 
-    // 50歲以上女性目標客群營收估算公式：人口數 * 50歲以上女性比例 * 來客率 * 平均客單價
+    // 月營收與獲利估算模型（連動坪數與成本假設）
     function calculateTargetRevenue() {
+      const sqm = parseInt(document.getElementById('calc-sqm-slider').value, 10);
       const baseType = document.getElementById('rev-pop-base').value;
       const visitRatePct = parseInt(document.getElementById('rev-visit-rate').value, 10);
       const avgTicket = parseInt(document.getElementById('rev-avg-ticket').value, 10);
+      const rentMode = document.getElementById('profit-rent-mode').value;
 
       document.getElementById('rev-visit-rate-label').textContent = `${visitRatePct}%`;
 
-      const popBase = baseType === 'consumer' ? 290000 : 12000;
-      const age50PlusRatio = baseType === 'consumer' ? 0.14 : 0.52;
-      const femaleRatio = baseType === 'consumer' ? 0.58 : 0.55;
-      const segmentRatio = age50PlusRatio * femaleRatio;
-      const segmentPop = popBase * segmentRatio;
-      const monthlyVisitors = segmentPop * (visitRatePct / 100);
-      const dailyVisitors = Math.round(monthlyVisitors / 30);
+      const rentPerSqm = rentMode === 'median' ? 1303 : 1860;
+      const rent = sqm * rentPerSqm;
+      const hrCost = 96315;
+      const miscCost = 30000;
+      const supplyCost = 20000;
+      const fixedCost = rent + hrCost + miscCost + supplyCost;
+      const breakEvenRev = fixedCost / (1 - 0.4);
 
-      const areaAvgRev = monthlyVisitors * 213;
-      const selectedRev = monthlyVisitors * avgTicket;
+      const targetTraffic = baseType === 'consumer' ? 23548 : 3432;
+      const visits = targetTraffic * (visitRatePct / 100);
+      const revenue = visits * avgTicket;
+      const cogs = revenue * 0.4;
+      const totalCost = cogs + fixedCost;
+      const profit = revenue - totalCost;
+      const marginPct = revenue > 0 ? (profit / revenue) * 100 : 0;
 
-      document.getElementById('rev-segment-pct').textContent = `${(segmentRatio * 100).toFixed(2)}%`;
-      document.getElementById('rev-segment-formula').textContent =
-        `${Math.round(age50PlusRatio * 100)}% × ${Math.round(femaleRatio * 100)}% = ${Math.round(segmentPop).toLocaleString()}人`;
-      document.getElementById('rev-monthly-visitors').textContent = `${Math.round(monthlyVisitors).toLocaleString()} 人`;
-      document.getElementById('rev-daily-visitors').textContent = dailyVisitors.toLocaleString();
-      document.getElementById('rev-result-area').textContent = `${(areaAvgRev / 10000).toFixed(1)} 萬元`;
-      document.getElementById('rev-result-selected').textContent = `${(selectedRev / 10000).toFixed(1)} 萬元`;
-      document.getElementById('rev-result-exact').textContent = `精確值：$${Math.round(selectedRev).toLocaleString()} /月`;
+      document.getElementById('profit-breakeven-badge').textContent = `損益兩平：$${Math.round(breakEvenRev).toLocaleString()}/月`;
+      document.getElementById('rev-monthly-visitors').textContent = `${Math.round(visits).toLocaleString()} 人`;
+      document.getElementById('rev-segment-formula').textContent = `${targetTraffic.toLocaleString()} × ${visitRatePct}%`;
+      document.getElementById('rev-result-selected').textContent = `$${Math.round(revenue).toLocaleString()}`;
+      document.getElementById('rev-result-area').textContent = `約 ${(revenue / 10000).toFixed(1)} 萬元/月`;
+      document.getElementById('profit-total-cost').textContent = `$${Math.round(totalCost).toLocaleString()}`;
+      document.getElementById('profit-cost-breakdown').textContent = `進貨 $${Math.round(cogs).toLocaleString()} + 固支 $${Math.round(fixedCost).toLocaleString()}`;
+
+      const profitEl = document.getElementById('profit-result-amount');
+      const profitCard = document.getElementById('profit-card');
+      const sign = profit >= 0 ? '+' : '-';
+      profitEl.textContent = `${sign}$${Math.abs(Math.round(profit)).toLocaleString()}`;
+      document.getElementById('profit-margin-label').textContent = `淨利率 ${marginPct.toFixed(1)}%`;
+
+      if (profit >= 0) {
+        profitCard.className = 'p-3 rounded-xl bg-brand-yolkLight/90 border border-brand-caramel/40';
+        profitEl.className = 'text-lg font-extrabold text-brand-cocoa mt-0.5';
+      } else {
+        profitCard.className = 'p-3 rounded-xl bg-brand-brickLight border border-brand-brick/40';
+        profitEl.className = 'text-lg font-extrabold text-brand-brick mt-0.5';
+      }
+
+      const scenarios = [
+        { label: '消費人流（全區均價）', traffic: 23548, price: 213 },
+        { label: '消費人流（有機均價）', traffic: 23548, price: 396 },
+        { label: '在地戶籍（全區均價）', traffic: 3432, price: 213 },
+        { label: '在地戶籍（有機均價）', traffic: 3432, price: 396 },
+      ];
+
+      document.getElementById('profit-summary-tbody').innerHTML = scenarios.map(s => {
+        const sVisits = s.traffic * 0.3;
+        const sRev = sVisits * s.price;
+        const sCost = sRev * 0.4 + fixedCost;
+        const sProfit = sRev - sCost;
+        const sSign = sProfit >= 0 ? '+' : '-';
+        return `
+          <tr>
+            <td class="py-2 px-3 font-bold text-brand-cocoa">${s.label}</td>
+            <td class="py-2 px-3 text-right text-brand-muted">${s.traffic.toLocaleString()}</td>
+            <td class="py-2 px-3 text-right text-brand-cocoa">$${s.price}</td>
+            <td class="py-2 px-3 text-right font-semibold text-brand-cocoa">$${Math.round(sRev).toLocaleString()}</td>
+            <td class="py-2 px-3 text-right text-brand-muted">$${Math.round(sCost).toLocaleString()}</td>
+            <td class="py-2 px-3 text-right font-extrabold ${sProfit >= 0 ? 'text-brand-caramelDark' : 'text-brand-brick'}">${sSign}$${Math.abs(Math.round(sProfit)).toLocaleString()}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function calculateRent() {
@@ -1720,6 +1757,8 @@
       document.getElementById('calc-rent-avg').innerHTML = `$${avgRent.toLocaleString()} <span class="text-xs font-normal text-brand-muted">/月</span>`;
       document.getElementById('calc-rev-avg').textContent = `$${targetRevAvg.toFixed(1)} 萬`;
       document.getElementById('calc-benchmark').textContent = `僅需達標 ${pctOfAreaAvg}%`;
+
+      calculateTargetRevenue();
     }
 
     function selectStoreZone(zoneKey) {
@@ -1990,7 +2029,6 @@
     window.addEventListener('DOMContentLoaded', () => {
       filterProducts('all');
       renderCompetitorsTable();
-      calculateTargetRevenue();
       calculateRent();
       initCharts();
       renderTeamMembers();
