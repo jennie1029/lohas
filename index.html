@@ -1800,7 +1800,26 @@
       document.getElementById('zone-title').textContent = info.title;
       document.getElementById('zone-desc').textContent = info.desc;
     }
+// 加入至原本 <script> 區塊中（可放在 selectStoreZone 附近）
+function switchDesignVersion(ver) {
+  const v1El = document.getElementById('design-v1');
+  const v2El = document.getElementById('design-v2');
+  const btnV1 = document.getElementById('btn-v1');
+  const btnV2 = document.getElementById('btn-v2');
+  if (!v1El || !v2El || !btnV1 || !btnV2) return;
 
+  const isV1 = ver === 'v1';
+  v1El.classList.toggle('hidden', !isV1);
+  v2El.classList.toggle('hidden', isV1);
+
+  btnV1.className = isV1
+    ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-brick text-brand-cream transition cursor-pointer'
+    : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-brand-muted hover:text-brand-cocoa transition cursor-pointer';
+
+  btnV2.className = !isV1
+    ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-brand-brick text-brand-cream transition cursor-pointer'
+    : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-brand-muted hover:text-brand-cocoa transition cursor-pointer';
+}
     function toggleFlow(type) {
       if (type === 'customer') {
         flowCustomerVisible = !flowCustomerVisible;
